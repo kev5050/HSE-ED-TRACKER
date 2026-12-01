@@ -20,7 +20,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-01T08:00,2026-10-01,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,53,18,71,97,99,7,4
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,3,9,12,21,20,0,0
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,41,6,47,52,32,7,4
-2026-10-01T08:00,2026-10-01,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,15,,
+2026-10-01T08:00,2026-10-01,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,15,,
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,8,22,0,0
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,0,3,3,16,10,0,0
 2026-10-01T08:00,2026-10-01,08:00,region_total,HSE Mid West,,HSE Mid West,9,43,52,21,18,10,0
@@ -29,9 +29,9 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-01T08:00,2026-10-01,08:00,region_total,HSE South West,,HSE South West,46,12,58,66,83,11,3
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE South West,mercy-university-hospital,Mercy University Hospital,14,3,17,11,18,8,3
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE South West,uh-kerry,UH Kerry,5,0,5,12,10,0,0
-2026-10-01T08:00,2026-10-01,08:00,hospital,HSE West & North West,galway-university-hospital,Galway University Hospital,26,0,26,,48,,
+2026-10-01T08:00,2026-10-01,08:00,hospital,HSE West & North West,galway-university-hospital,Galway University Hospital,26,,26,,48,,
 2026-10-01T08:00,2026-10-01,08:00,region_total,HSE West & North West,,HSE West & North West,41,19,60,32,139,6,0
-2026-10-01T08:00,2026-10-01,08:00,hospital,HSE West & North West,letterkenny-university-hospital,Letterkenny University Hospital,3,0,3,,33,,
+2026-10-01T08:00,2026-10-01,08:00,hospital,HSE West & North West,letterkenny-university-hospital,Letterkenny University Hospital,3,,3,,33,,
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE West & North West,mayo-university-hospital,Mayo University Hospital,3,12,15,10,11,4,0
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE West & North West,portiuncula-university-hospital,Portiuncula University Hospital,0,0,0,0,5,0,0
 2026-10-01T08:00,2026-10-01,08:00,hospital,HSE West & North West,sligo-university-hospital,Sligo University Hospital,9,7,16,22,42,2,0
@@ -56,7 +56,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-02T08:00,2026-10-02,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,51,15,66,94,96,14,4
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,8,9,17,20,20,4,0
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,30,5,35,52,30,9,4
-2026-10-02T08:00,2026-10-02,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,15,,
+2026-10-02T08:00,2026-10-02,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,15,,
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,4,22,0,0
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,4,1,5,18,9,1,0
 2026-10-02T08:00,2026-10-02,08:00,region_total,HSE Mid West,,HSE Mid West,8,41,49,26,16,10,0
@@ -65,9 +65,9 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-02T08:00,2026-10-02,08:00,region_total,HSE South West,,HSE South West,40,5,45,65,79,2,1
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE South West,mercy-university-hospital,Mercy University Hospital,3,1,4,10,16,0,0
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE South West,uh-kerry,UH Kerry,5,0,5,12,10,0,0
-2026-10-02T08:00,2026-10-02,08:00,hospital,HSE West & North West,galway-university-hospital,Galway University Hospital,22,0,22,,47,,
+2026-10-02T08:00,2026-10-02,08:00,hospital,HSE West & North West,galway-university-hospital,Galway University Hospital,22,,22,,47,,
 2026-10-02T08:00,2026-10-02,08:00,region_total,HSE West & North West,,HSE West & North West,40,24,64,38,139,8,0
-2026-10-02T08:00,2026-10-02,08:00,hospital,HSE West & North West,letterkenny-university-hospital,Letterkenny University Hospital,4,0,4,,34,,
+2026-10-02T08:00,2026-10-02,08:00,hospital,HSE West & North West,letterkenny-university-hospital,Letterkenny University Hospital,4,,4,,34,,
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE West & North West,mayo-university-hospital,Mayo University Hospital,1,13,14,10,12,6,0
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE West & North West,portiuncula-university-hospital,Portiuncula University Hospital,0,0,0,0,4,0,0
 2026-10-02T08:00,2026-10-02,08:00,hospital,HSE West & North West,sligo-university-hospital,Sligo University Hospital,13,11,24,28,42,2,0
@@ -92,7 +92,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-03T08:00,2026-10-03,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,33,5,38,79,94,3,2
 2026-10-03T08:00,2026-10-03,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,2,5,7,11,19,0,0
 2026-10-03T08:00,2026-10-03,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,22,0,22,52,28,3,2
-2026-10-03T08:00,2026-10-03,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,15,,0
+2026-10-03T08:00,2026-10-03,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,15,,0
 2026-10-03T08:00,2026-10-03,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,24,0,0
 2026-10-03T08:00,2026-10-03,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,0,0,0,16,8,0,0
 2026-10-03T08:00,2026-10-03,08:00,region_total,HSE Mid West,,HSE Mid West,3,17,20,21,16,7,0
@@ -128,7 +128,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-04T08:00,2026-10-04,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,45,7,52,89,94,6,3
 2026-10-04T08:00,2026-10-04,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,4,5,9,21,19,0,0
 2026-10-04T08:00,2026-10-04,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,30,0,30,52,28,6,3
-2026-10-04T08:00,2026-10-04,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,15,,
+2026-10-04T08:00,2026-10-04,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,15,,
 2026-10-04T08:00,2026-10-04,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,24,0,0
 2026-10-04T08:00,2026-10-04,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,2,2,4,16,8,0,0
 2026-10-04T08:00,2026-10-04,08:00,region_total,HSE Mid West,,HSE Mid West,0,17,17,19,16,8,0
@@ -236,7 +236,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-07T08:00,2026-10-07,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,45,24,69,119,105,11,1
 2026-10-07T08:00,2026-10-07,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,10,13,23,22,16,6,0
 2026-10-07T08:00,2026-10-07,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,23,2,25,52,34,2,1
-2026-10-07T08:00,2026-10-07,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,18,,
+2026-10-07T08:00,2026-10-07,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,18,,
 2026-10-07T08:00,2026-10-07,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,19,25,0,0
 2026-10-07T08:00,2026-10-07,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,3,9,12,26,12,3,0
 2026-10-07T08:00,2026-10-07,08:00,region_total,HSE Mid West,,HSE Mid West,8,35,43,34,12,13,0
@@ -272,7 +272,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-08T08:00,2026-10-08,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,36,21,57,97,109,15,0
 2026-10-08T08:00,2026-10-08,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,4,10,14,19,18,10,0
 2026-10-08T08:00,2026-10-08,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,12,2,14,52,32,3,0
-2026-10-08T08:00,2026-10-08,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,18,,
+2026-10-08T08:00,2026-10-08,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,18,,
 2026-10-08T08:00,2026-10-08,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,30,0,0
 2026-10-08T08:00,2026-10-08,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,11,9,20,26,11,2,0
 2026-10-08T08:00,2026-10-08,08:00,region_total,HSE Mid West,,HSE Mid West,12,35,47,23,13,10,0
@@ -308,7 +308,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-09T08:00,2026-10-09,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,27,12,39,90,110,4,0
 2026-10-09T08:00,2026-10-09,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,8,6,14,20,19,3,0
 2026-10-09T08:00,2026-10-09,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,12,2,14,52,32,0,0
-2026-10-09T08:00,2026-10-09,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,6,0,6,,18,,
+2026-10-09T08:00,2026-10-09,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,6,,6,,18,,
 2026-10-09T08:00,2026-10-09,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,30,0,0
 2026-10-09T08:00,2026-10-09,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,1,4,5,18,11,1,0
 2026-10-09T08:00,2026-10-09,08:00,region_total,HSE Mid West,,HSE Mid West,9,26,35,29,14,7,0
@@ -344,7 +344,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-10T08:00,2026-10-10,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,20,3,23,74,107,0,0
 2026-10-10T08:00,2026-10-10,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,0,0,0,10,19,0,0
 2026-10-10T08:00,2026-10-10,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,14,0,14,46,30,0,0
-2026-10-10T08:00,2026-10-10,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,6,0,6,,18,,
+2026-10-10T08:00,2026-10-10,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,6,,6,,18,,
 2026-10-10T08:00,2026-10-10,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,25,0,0
 2026-10-10T08:00,2026-10-10,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,0,3,3,18,15,0,0
 2026-10-10T08:00,2026-10-10,08:00,region_total,HSE Mid West,,HSE Mid West,2,18,20,21,16,4,0
@@ -380,7 +380,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-11T08:00,2026-10-11,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,37,8,45,87,107,5,4
 2026-10-11T08:00,2026-10-11,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,0,0,0,15,19,0,0
 2026-10-11T08:00,2026-10-11,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,26,0,26,46,30,5,4
-2026-10-11T08:00,2026-10-11,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,18,,
+2026-10-11T08:00,2026-10-11,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,18,,
 2026-10-11T08:00,2026-10-11,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,25,0,0
 2026-10-11T08:00,2026-10-11,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,2,8,10,26,15,0,0
 2026-10-11T08:00,2026-10-11,08:00,region_total,HSE Mid West,,HSE Mid West,8,25,33,22,16,13,0
@@ -416,7 +416,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-12T08:00,2026-10-12,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,60,25,85,117,107,21,9
 2026-10-12T08:00,2026-10-12,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,4,5,9,18,19,0,0
 2026-10-12T08:00,2026-10-12,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,41,8,49,46,30,16,9
-2026-10-12T08:00,2026-10-12,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,,18,,
+2026-10-12T08:00,2026-10-12,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,,18,,
 2026-10-12T08:00,2026-10-12,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,18,25,0,0
 2026-10-12T08:00,2026-10-12,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,6,12,18,35,15,5,0
 2026-10-12T08:00,2026-10-12,08:00,region_total,HSE Mid West,,HSE Mid West,7,38,45,27,16,20,0
@@ -452,7 +452,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-13T08:00,2026-10-13,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,53,28,81,119,109,3,0
 2026-10-13T08:00,2026-10-13,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,4,10,14,14,16,0,0
 2026-10-13T08:00,2026-10-13,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,32,10,42,52,34,0,0
-2026-10-13T08:00,2026-10-13,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,0,8,,18,,
+2026-10-13T08:00,2026-10-13,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,,8,,18,,
 2026-10-13T08:00,2026-10-13,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,25,27,0,0
 2026-10-13T08:00,2026-10-13,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,9,8,17,28,14,3,0
 2026-10-13T08:00,2026-10-13,08:00,region_total,HSE Mid West,,HSE Mid West,10,33,43,24,15,8,0
@@ -470,7 +470,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-14T08:00,2026-10-14,08:00,national_total,,,National Total,288,117,405,407,489,52,6
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & Midlands,chi-at-crumlin,CHI at Crumlin,1,0,1,0,2,0,0
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & Midlands,chi-at-tallaght,CHI at Tallaght,0,0,0,0,3,0,0
-2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & Midlands,chi-at-temple-street,CHI at Temple Street,5,0,5,0,3,1,
+2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & Midlands,chi-at-temple-street,CHI at Temple Street,5,,5,0,3,1,
 2026-10-14T08:00,2026-10-14,08:00,region_total,HSE Dublin & Midlands,,HSE Dublin & Midlands,79,10,89,42,94,10,0
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & Midlands,mrh-mullingar,MRH Mullingar,11,1,12,26,3,0,0
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & Midlands,mrh-portlaoise,MRH Portlaoise,8,0,8,,9,,0
@@ -488,7 +488,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-14T08:00,2026-10-14,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,45,23,68,102,106,5,1
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,1,10,11,12,15,0,0
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,37,6,43,52,33,3,1
-2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,7,0,7,,18,,
+2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,7,,7,,18,,
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,11,26,0,0
 2026-10-14T08:00,2026-10-14,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,0,7,7,27,14,2,0
 2026-10-14T08:00,2026-10-14,08:00,region_total,HSE Mid West,,HSE Mid West,8,23,31,32,17,10,0
@@ -524,7 +524,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-15T08:00,2026-10-15,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,59,22,81,137,106,16,3
 2026-10-15T08:00,2026-10-15,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,11,11,22,23,15,7,1
 2026-10-15T08:00,2026-10-15,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,26,2,28,52,33,7,2
-2026-10-15T08:00,2026-10-15,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,0,8,35,18,,
+2026-10-15T08:00,2026-10-15,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,,8,35,18,,
 2026-10-15T08:00,2026-10-15,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,9,26,0,0
 2026-10-15T08:00,2026-10-15,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,14,9,23,18,14,2,0
 2026-10-15T08:00,2026-10-15,08:00,region_total,HSE Mid West,,HSE Mid West,1,35,36,34,17,11,0
@@ -560,7 +560,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-16T08:00,2026-10-16,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,75,29,104,121,105,17,1
 2026-10-16T08:00,2026-10-16,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,10,15,25,21,13,9,0
 2026-10-16T08:00,2026-10-16,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,42,7,49,50,30,3,1
-2026-10-16T08:00,2026-10-16,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,16,0,16,21,18,,
+2026-10-16T08:00,2026-10-16,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,16,,16,21,18,,
 2026-10-16T08:00,2026-10-16,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,1,32,0,0
 2026-10-16T08:00,2026-10-16,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,7,7,14,28,12,5,0
 2026-10-16T08:00,2026-10-16,08:00,region_total,HSE Mid West,,HSE Mid West,8,41,49,27,15,11,0
@@ -596,7 +596,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-17T08:00,2026-10-17,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,30,11,41,102,110,6,0
 2026-10-17T08:00,2026-10-17,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,4,4,8,32,18,3,0
 2026-10-17T08:00,2026-10-17,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,14,6,20,50,30,2,0
-2026-10-17T08:00,2026-10-17,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,7,0,7,7,18,,
+2026-10-17T08:00,2026-10-17,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,7,,7,7,18,,
 2026-10-17T08:00,2026-10-17,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,32,0,0
 2026-10-17T08:00,2026-10-17,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,5,1,6,13,12,1,0
 2026-10-17T08:00,2026-10-17,08:00,region_total,HSE Mid West,,HSE Mid West,9,35,44,30,15,10,0
@@ -632,7 +632,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-18T08:00,2026-10-18,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,45,12,57,103,110,8,1
 2026-10-18T08:00,2026-10-18,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,9,7,16,24,18,5,0
 2026-10-18T08:00,2026-10-18,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,23,5,28,50,30,3,1
-2026-10-18T08:00,2026-10-18,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,11,18,,0
+2026-10-18T08:00,2026-10-18,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,11,18,,0
 2026-10-18T08:00,2026-10-18,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,32,0,0
 2026-10-18T08:00,2026-10-18,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,4,0,4,18,12,0,0
 2026-10-18T08:00,2026-10-18,08:00,region_total,HSE Mid West,,HSE Mid West,10,32,42,30,15,15,0
@@ -668,7 +668,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-19T08:00,2026-10-19,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,69,20,89,112,110,15,1
 2026-10-19T08:00,2026-10-19,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,12,12,24,24,18,10,0
 2026-10-19T08:00,2026-10-19,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,32,7,39,50,30,5,1
-2026-10-19T08:00,2026-10-19,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,13,0,13,,18,,
+2026-10-19T08:00,2026-10-19,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,13,,13,,18,,
 2026-10-19T08:00,2026-10-19,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,12,32,0,0
 2026-10-19T08:00,2026-10-19,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,12,1,13,26,12,0,0
 2026-10-19T08:00,2026-10-19,08:00,region_total,HSE Mid West,,HSE Mid West,14,43,57,30,15,24,0
@@ -704,7 +704,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-20T08:00,2026-10-20,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,63,23,86,91,116,7,1
 2026-10-20T08:00,2026-10-20,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,8,4,12,15,18,2,0
 2026-10-20T08:00,2026-10-20,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,39,10,49,50,34,4,1
-2026-10-20T08:00,2026-10-20,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,14,0,14,,18,,
+2026-10-20T08:00,2026-10-20,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,14,,14,,18,,
 2026-10-20T08:00,2026-10-20,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,32,0,0
 2026-10-20T08:00,2026-10-20,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,2,9,11,26,14,1,0
 2026-10-20T08:00,2026-10-20,08:00,region_total,HSE Mid West,,HSE Mid West,10,37,47,35,15,15,0
@@ -740,7 +740,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-21T08:00,2026-10-21,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,55,15,70,95,112,2,0
 2026-10-21T08:00,2026-10-21,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,4,1,5,17,14,0,0
 2026-10-21T08:00,2026-10-21,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,34,6,40,52,34,2,0
-2026-10-21T08:00,2026-10-21,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,11,0,11,,18,,
+2026-10-21T08:00,2026-10-21,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,11,,11,,18,,
 2026-10-21T08:00,2026-10-21,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,31,0,0
 2026-10-21T08:00,2026-10-21,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,6,8,14,26,15,0,0
 2026-10-21T08:00,2026-10-21,08:00,region_total,HSE Mid West,,HSE Mid West,9,35,44,18,15,12,0
@@ -776,7 +776,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-22T08:00,2026-10-22,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,60,17,77,89,112,1,0
 2026-10-22T08:00,2026-10-22,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,5,4,9,19,16,0,0
 2026-10-22T08:00,2026-10-22,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,40,9,49,52,35,1,0
-2026-10-22T08:00,2026-10-22,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,13,0,13,,18,,
+2026-10-22T08:00,2026-10-22,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,13,,13,,18,,
 2026-10-22T08:00,2026-10-22,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,28,0,0
 2026-10-22T08:00,2026-10-22,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,2,4,6,18,15,0,0
 2026-10-22T08:00,2026-10-22,08:00,region_total,HSE Mid West,,HSE Mid West,9,27,36,35,16,9,0
@@ -812,7 +812,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-23T08:00,2026-10-23,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,55,15,70,94,117,8,1
 2026-10-23T08:00,2026-10-23,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,16,8,24,24,16,4,0
 2026-10-23T08:00,2026-10-23,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,25,5,30,52,39,4,1
-2026-10-23T08:00,2026-10-23,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,12,0,12,,18,,
+2026-10-23T08:00,2026-10-23,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,12,,12,,18,,
 2026-10-23T08:00,2026-10-23,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,31,0,0
 2026-10-23T08:00,2026-10-23,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,2,2,4,18,13,0,0
 2026-10-23T08:00,2026-10-23,08:00,region_total,HSE Mid West,,HSE Mid West,3,24,27,28,17,8,0
@@ -848,7 +848,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-24T08:00,2026-10-24,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,14,0,14,106,111,1,0
 2026-10-24T08:00,2026-10-24,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,0,0,0,18,12,0,0
 2026-10-24T08:00,2026-10-24,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,7,0,7,52,39,1,0
-2026-10-24T08:00,2026-10-24,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,7,0,7,18,18,,
+2026-10-24T08:00,2026-10-24,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,7,,7,18,18,,
 2026-10-24T08:00,2026-10-24,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,31,0,0
 2026-10-24T08:00,2026-10-24,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,0,0,0,18,11,0,0
 2026-10-24T08:00,2026-10-24,08:00,region_total,HSE Mid West,,HSE Mid West,8,19,27,19,17,1,0
@@ -884,7 +884,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-25T08:00,2026-10-25,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,19,5,24,72,111,1,2
 2026-10-25T08:00,2026-10-25,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,5,0,5,18,12,0,2
 2026-10-25T08:00,2026-10-25,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,14,0,14,46,39,1,0
-2026-10-25T08:00,2026-10-25,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,0,0,0,,18,,
+2026-10-25T08:00,2026-10-25,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,0,,0,,18,,
 2026-10-25T08:00,2026-10-25,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,31,0,0
 2026-10-25T08:00,2026-10-25,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,0,5,5,8,11,0,0
 2026-10-25T08:00,2026-10-25,08:00,region_total,HSE Mid West,,HSE Mid West,8,24,32,27,17,9,0
@@ -897,7 +897,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-25T08:00,2026-10-25,08:00,region_total,HSE West & North West,,HSE West & North West,19,18,37,35,141,2,0
 2026-10-25T08:00,2026-10-25,08:00,hospital,HSE West & North West,letterkenny-university-hospital,Letterkenny University Hospital,2,6,8,,36,0,
 2026-10-25T08:00,2026-10-25,08:00,hospital,HSE West & North West,mayo-university-hospital,Mayo University Hospital,5,4,9,15,19,2,0
-2026-10-25T08:00,2026-10-25,08:00,hospital,HSE West & North West,portiuncula-university-hospital,Portiuncula University Hospital,1,0,1,0,4,,
+2026-10-25T08:00,2026-10-25,08:00,hospital,HSE West & North West,portiuncula-university-hospital,Portiuncula University Hospital,1,,1,0,4,,
 2026-10-25T08:00,2026-10-25,08:00,hospital,HSE West & North West,sligo-university-hospital,Sligo University Hospital,5,0,5,20,40,0,0
 2026-10-26T08:00,2026-10-26,08:00,national_total,,,National Total,241,84,325,510,482,60,1
 2026-10-26T08:00,2026-10-26,08:00,hospital,HSE Dublin & Midlands,chi-at-crumlin,CHI at Crumlin,0,0,0,0,3,0,0
@@ -920,7 +920,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-26T08:00,2026-10-26,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,40,15,55,133,111,8,0
 2026-10-26T08:00,2026-10-26,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,9,5,14,27,12,3,0
 2026-10-26T08:00,2026-10-26,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,21,4,25,46,39,2,0
-2026-10-26T08:00,2026-10-26,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,0,8,26,18,,
+2026-10-26T08:00,2026-10-26,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,,8,26,18,,
 2026-10-26T08:00,2026-10-26,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,31,,0
 2026-10-26T08:00,2026-10-26,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,2,6,8,34,11,3,0
 2026-10-26T08:00,2026-10-26,08:00,region_total,HSE Mid West,,HSE Mid West,6,30,36,30,17,14,0
@@ -938,7 +938,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-27T08:00,2026-10-27,08:00,national_total,,,National Total,387,157,544,693,482,106,8
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & Midlands,chi-at-crumlin,CHI at Crumlin,0,0,0,0,3,0,0
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & Midlands,chi-at-tallaght,CHI at Tallaght,0,0,0,0,2,0,0
-2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & Midlands,chi-at-temple-street,CHI at Temple Street,5,0,5,2,1,0,0
+2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & Midlands,chi-at-temple-street,CHI at Temple Street,5,,5,2,1,0,0
 2026-10-27T08:00,2026-10-27,08:00,region_total,HSE Dublin & Midlands,,HSE Dublin & Midlands,91,15,106,149,90,17,2
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & Midlands,mrh-mullingar,MRH Mullingar,16,5,21,26,3,0,0
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & Midlands,mrh-portlaoise,MRH Portlaoise,9,0,9,0,9,0,0
@@ -956,7 +956,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-10-27T08:00,2026-10-27,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,65,30,95,144,111,17,2
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,13,9,22,23,12,7,0
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,40,15,55,52,39,7,2
-2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,0,9,35,18,,0
+2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,9,,9,35,18,,0
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,4,31,0,0
 2026-10-27T08:00,2026-10-27,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,3,6,9,30,11,3,0
 2026-10-27T08:00,2026-10-27,08:00,region_total,HSE Mid West,,HSE Mid West,10,52,62,31,17,27,0
@@ -992,7 +992,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-11-04T08:00,2026-11-04,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,71,34,105,128,115,21,1
 2026-11-04T08:00,2026-11-04,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,11,15,26,23,16,6,0
 2026-11-04T08:00,2026-11-04,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,48,15,63,52,40,10,1
-2026-11-04T08:00,2026-11-04,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,0,8,27,18,3,0
+2026-11-04T08:00,2026-11-04,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,8,,8,27,18,3,0
 2026-11-04T08:00,2026-11-04,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,30,0,0
 2026-11-04T08:00,2026-11-04,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,4,4,8,26,11,2,0
 2026-11-04T08:00,2026-11-04,08:00,region_total,HSE Mid West,,HSE Mid West,3,27,30,25,16,3,0
@@ -1159,7 +1159,7 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & Midlands,mrh-mullingar,MRH Mullingar,13,5,18,25,3,4,0
 2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & Midlands,mrh-portlaoise,MRH Portlaoise,4,0,4,26,6,0,0
 2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & Midlands,mrh-tullamore,MRH Tullamore,0,0,0,41,11,0,0
-2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & Midlands,naas-general-hospital,Naas General Hospital,29,0,29,29,12,12,0
+2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & Midlands,naas-general-hospital,Naas General Hospital,29,,29,29,12,12,0
 2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & Midlands,st-jamess-hospital,St. James's Hospital,14,0,14,27,32,0,0
 2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & Midlands,tallaght-university-hospital,Tallaght University Hospital,14,0,14,26,12,2,0
 2026-11-09T08:00,2026-11-09,08:00,hospital,HSE Dublin & North East,beaumont-hospital,Beaumont Hospital,13,0,13,26,22,0,0

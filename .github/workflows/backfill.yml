@@ -44,7 +44,6 @@ jobs:
         run: python -m edtracker backfill ${{ inputs.start }} ${{ inputs.end }}
         continue-on-error: true
 
-
       - name: Commit data
         run: |
           git config user.name "hse-ed-tracker bot"
@@ -57,3 +56,9 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      # Fail the run (GitHub emails you) if the backfill hit a problem, after
+      # saving whatever it did get.
+      - name: Report failure
+        if: steps.backfill.outcome == 'failure'
+        run: exit 1

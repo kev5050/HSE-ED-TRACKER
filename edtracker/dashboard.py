@@ -17,7 +17,7 @@ from __future__ import annotations
 import copy
 import json
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 
@@ -136,13 +136,26 @@ def build_query(template: dict, start: date, end: date) -> dict:
     return body
 
 
+CHUNK_DAYS = 365             # 365 x 29 rows stays well under the 30000-row page
+
+
 def fetch_rows(start: date, end: date, url: str | None = None) -> list[dict]:
     """Open the dashboard in a headless browser and return fact_sbar rows."""
-    return decode(fetch_result(start, end, url))
+    return [row for res in fetch_results(start, end, url) for row in decode(res)]
 
 
-def fetch_result(start: date, end: date, url: str | None = None) -> dict:
-    """The raw Power BI result for fact_sbar rows between two dates."""
+def date_chunks(start: date, end: date, days: int = CHUNK_DAYS) -> list[tuple[date, date]]:
+    chunks = []
+    while start <= end:
+        stop = min(end, start + timedelta(days=days - 1))
+        chunks.append((start, stop))
+        start = stop + timedelta(days=1)
+    return chunks
+
+
+def fetch_results(start: date, end: date, url: str | None = None) -> list[dict]:
+    """Raw Power BI results for fact_sbar rows between two dates, one per
+    chunk of CHUNK_DAYS (a single query returns at most 30000 rows)."""
     from playwright.sync_api import sync_playwright  # only the fetch needs a browser
 
     url = url or report_url()
@@ -152,6 +165,7 @@ def fetch_result(start: date, end: date, url: str | None = None) -> dict:
         if "/public/reports/querydata" in req.url and "url" not in captured:
             captured.update(url=req.url, headers=req.headers, body=req.post_data)
 
+    results = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
@@ -167,21 +181,24 @@ def fetch_result(start: date, end: date, url: str | None = None) -> dict:
             headers = {k: v for k, v in captured["headers"].items()
                        if k.lower() in ("content-type", "accept", "activityid", "requestid")
                        or k.lower().startswith("x-powerbi")}
-            body = build_query(json.loads(captured["body"]), start, end)
-            status, text = page.evaluate(
-                """async ([u, h, b]) => {
-                       const r = await fetch(u, {method: 'POST', headers: h, body: b});
-                       return [r.status, await r.text()];
-                   }""",
-                [captured["url"], headers, json.dumps(body)])
+            template = json.loads(captured["body"])
+            for chunk_start, chunk_end in date_chunks(start, end):
+                body = build_query(template, chunk_start, chunk_end)
+                status, text = page.evaluate(
+                    """async ([u, h, b]) => {
+                           const r = await fetch(u, {method: 'POST', headers: h, body: b});
+                           return [r.status, await r.text()];
+                       }""",
+                    [captured["url"], headers, json.dumps(body)])
+                if status != 200:
+                    raise DashboardError(f"dashboard data request failed: HTTP {status}: {text[:200]}")
+                res = json.loads(text)["results"][0]
+                if "DS" not in res.get("result", {}).get("data", {}).get("dsr", {}):
+                    raise DashboardError(f"dashboard returned no data: {text[:300]}")
+                results.append(res)
         finally:
             browser.close()
-    if status != 200:
-        raise DashboardError(f"dashboard data request failed: HTTP {status}: {text[:200]}")
-    res = json.loads(text)["results"][0]
-    if "DS" not in res.get("result", {}).get("data", {}).get("dsr", {}):
-        raise DashboardError(f"dashboard returned no data: {text[:300]}")
-    return res
+    return results
 
 
 # ---------- rows -> reports ----------
@@ -199,7 +216,11 @@ def to_reports(rows: list[dict]) -> tuple[list[Report], list[str], list[str]]:
     warnings: list[str] = []
     by_day: dict[str, list[dict]] = {}
     for r in rows:
-        by_day.setdefault(r["Date"], []).append(r)
+        day = r.get("Date")
+        if not isinstance(day, str) or not DATE_RE.match(day):
+            problems.append(f"row without a valid date: {r}")
+            continue
+        by_day.setdefault(day, []).append(r)
     reports = []
     for day in sorted(by_day):
         day_problems = []
@@ -213,13 +234,21 @@ def to_reports(rows: list[dict]) -> tuple[list[Report], list[str], list[str]]:
                 day_problems.append(f"{day}: {name} listed twice")
                 continue
             seen.add(name)
-            vals = {ours: r.get(theirs) for theirs, ours in SOURCE_COLUMNS.items()}
+            try:
+                vals = {ours: _count(r.get(theirs)) for theirs, ours in SOURCE_COLUMNS.items()}
+            except ValueError as e:
+                day_problems.append(f"{day}: {name} has a value that isn't a whole number: {e}")
+                continue
             total, ward = vals["total_trolleys"], vals["ward_trolleys"]
             if total is None:
                 warnings.append(f"{day}: {name} has no trolley count (left blank)")
                 vals["ed_trolleys"] = None
+            elif ward is None:
+                # The HSE PDF showed these as ward blank, ED = total (e.g. Naas,
+                # 9 Nov 2026), so keep the blank and match the HSE's ED figure.
+                warnings.append(f"{day}: {name} has no ward count (left blank; ED = total, as the HSE shows it)")
+                vals["ed_trolleys"] = total
             else:
-                vals["ward_trolleys"] = ward = ward or 0
                 vals["ed_trolleys"] = total - ward
             if any(v is not None and v < 0 for v in vals.values()):
                 day_problems.append(f"{day}: {name} has a negative value {vals}")
@@ -240,6 +269,22 @@ def to_reports(rows: list[dict]) -> tuple[list[Report], list[str], list[str]]:
                                 values=_sum([h for h in hospitals if h.region == region])))
         reports.append(Report(snapshot_time=SNAPSHOT_TIME, report_date=day, rows=rows_out + hospitals))
     return reports, problems, warnings
+
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _count(v):
+    """A whole-number count, or None if blank. Raises ValueError otherwise."""
+    if v is None:
+        return None
+    if isinstance(v, int) and not isinstance(v, bool):
+        return v
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    if isinstance(v, str) and v.strip().lstrip("-").isdigit():
+        return int(v.strip())
+    raise ValueError(repr(v))
 
 
 def _sum(rows: list[Row]) -> dict:

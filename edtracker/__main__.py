@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import tempfile
 from datetime import date, datetime, timedelta, timezone
@@ -71,16 +72,17 @@ def run_dashboard(start: date, end: date, check_stale: bool = False) -> int:
     info = state.setdefault("dashboard", {})
     now = datetime.now(timezone.utc)
     try:
-        rows = dashboard.fetch_rows(start, end)
+        all_rows = dashboard.fetch_rows(start, end)
+        rows = _hold_back_incomplete_day(all_rows, end) if end >= now.date() else all_rows
+        reports, problems, warnings = dashboard.to_reports(rows)
     except Exception as e:  # noqa: BLE001 - any failure must be recorded and reported
-        print(f"ERROR reading the HSE dashboard: {e}")
+        print(f"ERROR reading the HSE dashboard: {e!r}")
         state["errors"] = (state.get("errors", []) + [{
-            "source": "dashboard", "error": str(e)[:500],
+            "source": "dashboard", "error": repr(e)[:500],
             "at": now.isoformat(timespec="seconds")}])[-50:]
         store.save_state(state)
         return 1
-    reports, problems, warnings = dashboard.to_reports(rows)
-    bad_days = {p[:10] for p in problems}
+    bad_days = {m.group(0) for p in problems if (m := DAY_RE.match(p))}
     for p in problems:
         print(f"  PROBLEM {p}")
     for w in warnings:
@@ -93,10 +95,11 @@ def run_dashboard(start: date, end: date, check_stale: bool = False) -> int:
         store.upsert_report(report, replace_day=True)
         stored += 1
     got = {r.report_date for r in reports} - bad_days
+    seen = {r["Date"] for r in all_rows if r.get("Date")}   # a held-back today isn't "missing"
     wanted = {(start + timedelta(days=i)).isoformat() for i in range((end - start).days + 1)}
-    missing = sorted(wanted - got)
-    known_missing = set(info.get("missing_days", []))
-    info["missing_days"] = sorted((known_missing | set(missing)) - got)
+    missing = sorted(wanted - seen)          # the HSE has no rows at all for these days
+    info["missing_days"] = sorted((set(info.get("missing_days", [])) | set(missing)) - seen)
+    info["failed_days"] = sorted((set(info.get("failed_days", [])) | bad_days) - got)
     if got:
         info["latest_date"] = max(got | ({info["latest_date"]} if info.get("latest_date") else set()))
     info["last_run"] = now.isoformat(timespec="seconds")
@@ -109,10 +112,31 @@ def run_dashboard(start: date, end: date, check_stale: bool = False) -> int:
         latest = date.fromisoformat(info["latest_date"]) if info.get("latest_date") else None
         expected = end if now.hour >= CHECK_TODAY_FROM_UTC else end - timedelta(days=1)
         if latest is None or latest < expected:
-            print(f"STALE: the HSE dashboard has no figures for {expected} yet "
+            print(f"STALE: the HSE dashboard has no complete figures for {expected} yet "
                   f"(newest: {latest}). See README > 'If it breaks'.")
             failed = True
     return 1 if failed else 0
+
+
+DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+
+
+def _hold_back_incomplete_day(rows: list[dict], today: date) -> list[dict]:
+    """Leave out today's rows while fewer hospitals have reported than on the
+    other days read, so a half-filled day is neither stored nor treated as a
+    problem. The STALE check still flags it if it isn't complete by 14:00 UTC."""
+    day = today.isoformat()
+    counts: dict[str, set] = {}
+    for r in rows:
+        if r.get("Date") and r.get("TimeTotal_8am") is not None:
+            counts.setdefault(r["Date"], set()).add(r.get("Hospital"))
+    others = [len(v) for d, v in counts.items() if d != day]
+    full = max(others) if others else dashboard.MIN_HOSPITALS
+    have = len(counts.get(day, ()))
+    if day in {r.get("Date") for r in rows} and have < full:
+        print(f"  today ({day}) not complete yet: {have} of {full} hospitals reported; not stored")
+        return [r for r in rows if r.get("Date") != day]
+    return rows
 
 
 def save_and_rebuild(state):

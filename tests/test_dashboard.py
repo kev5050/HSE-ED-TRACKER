@@ -182,7 +182,8 @@ def test_update_fails_on_a_gap_and_never_stores_a_bad_day(tmp_store, monkeypatch
     assert _run(monkeypatch, rows) == 1
     days = {r["report_date"] for r in store.read_history()}
     assert days == {"2026-11-29", "2026-12-01"}
-    assert store.load_state()["dashboard"]["missing_days"] == ["2026-11-30"]
+    info = store.load_state()["dashboard"]
+    assert info["missing_days"] == [] and info["failed_days"] == ["2026-11-30"]
 
 
 def test_update_records_a_dashboard_failure(tmp_store, monkeypatch):
@@ -191,3 +192,53 @@ def test_update_records_a_dashboard_failure(tmp_store, monkeypatch):
     monkeypatch.setattr(dashboard, "fetch_rows", boom)
     assert cli.run_dashboard(date(2026, 11, 29), date(2026, 12, 1), check_stale=True) == 1
     assert store.load_state()["errors"][-1]["source"] == "dashboard"
+
+
+def test_a_half_filled_today_is_held_back_not_stored(tmp_store, monkeypatch):
+    rows = _day("2026-11-29") + _day("2026-11-30") + _day("2026-12-01", n=12)
+    assert _run(monkeypatch, rows, hour=9) == 0          # morning: not an error yet
+    assert {r["report_date"] for r in store.read_history()} == {"2026-11-29", "2026-11-30"}
+    rows = _day("2026-11-29") + _day("2026-11-30") + _day("2026-12-01", n=27)
+    assert _run(monkeypatch, rows, hour=15) == 1         # afternoon: still incomplete -> STALE
+    assert "2026-12-01" not in {r["report_date"] for r in store.read_history()}
+    assert store.load_state()["dashboard"]["missing_days"] == []
+
+
+def test_a_bad_reread_of_a_stored_day_is_not_called_missing(tmp_store, monkeypatch):
+    good = _day("2026-11-29") + _day("2026-11-30") + _day("2026-12-01")
+    assert _run(monkeypatch, good) == 0
+    bad = _day("2026-11-29") + _day("2026-11-30") + [_hospital("2026-11-30", "Hospital 1")] + _day("2026-12-01")
+    assert _run(monkeypatch, bad) == 1
+    info = store.load_state()["dashboard"]
+    assert info["missing_days"] == [] and info["failed_days"] == ["2026-11-30"]
+    assert "2026-11-30" in {r["report_date"] for r in store.read_history()}   # good copy kept
+
+
+def test_odd_rows_fail_the_day_without_crashing(tmp_store, monkeypatch):
+    rows = _day("2026-11-29") + _day("2026-11-30") + _day("2026-12-01")
+    rows.append({**_hospital("2026-11-30", "X"), "Date": None})
+    rows[0]["TimeTotal_8am"] = "12"            # a number sent as text is still read
+    rows[30]["DTOC_Total"] = "n/a"             # 2026-11-30: not a number -> day not stored
+    assert _run(monkeypatch, rows) == 1
+    days = {r["report_date"] for r in store.read_history()}
+    assert days == {"2026-11-29", "2026-12-01"}
+    assert store.load_state()["dashboard"]["failed_days"] == ["2026-11-30"]
+
+
+def test_blank_ward_count_stays_blank_and_ed_matches_the_hse():
+    """Naas, 9 Nov 2026: the HSE PDF showed ward blank and ED 29 = total."""
+    rows = _day("2026-11-27") + [_hospital("2026-11-27", "Naas General Hospital", total=9, ward=None)]
+    reports, problems, warnings = dashboard.to_reports(rows)
+    naas = next(h for h in reports[0].hospitals() if h.name == "Naas General Hospital")
+    assert naas.values["ward_trolleys"] is None            # not turned into a 0
+    assert naas.values["ed_trolleys"] == naas.values["total_trolleys"] == 9
+    assert any("no ward count" in w for w in warnings)
+
+
+def test_long_ranges_are_split_into_chunks():
+    chunks = dashboard.date_chunks(date(2023, 1, 1), date(2026, 12, 1))
+    assert chunks[0] == (date(2023, 1, 1), date(2023, 12, 31))
+    assert chunks[-1][1] == date(2026, 12, 1)
+    assert all((b - a).days + 1 <= dashboard.CHUNK_DAYS for a, b in chunks)
+    assert all(chunks[i][1].toordinal() + 1 == chunks[i + 1][0].toordinal() for i in range(len(chunks) - 1))
+    assert dashboard.CHUNK_DAYS * 29 < 30000

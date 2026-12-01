@@ -1,4 +1,21 @@
 {
+  "dashboard": {
+    "data_notes": [
+      "2026-10-14: Naas General Hospital has no trolley count (left blank)",
+      "2026-10-25: St Luke's General Hospital Kilkenny has more over-75s waiting 24h than people waiting 24h"
+    ],
+    "last_run": "2026-12-01T18:43:10+00:00",
+    "latest_date": "2026-12-01",
+    "missing_days": [
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03"
+    ]
+  },
   "errors": [],
   "processed": {
     "file:SDUReport2026_15_11_2026_0800.pdf": {

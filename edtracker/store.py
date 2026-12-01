@@ -72,13 +72,17 @@ def read_history(years=None) -> list[dict]:
     return rows
 
 
-def upsert_report(report: Report):
+def upsert_report(report: Report, replace_day: bool = False):
     """Write a report into its year's CSV, replacing any earlier version of
-    the same snapshot (the HSE updates the 08:00 report during the morning)."""
+    the same snapshot (the HSE updates the 08:00 report during the morning).
+    With replace_day, every earlier snapshot of that day goes (e.g. a 14:00
+    PDF re-issue is replaced by the dashboard's 8am figures)."""
     HISTORY.mkdir(parents=True, exist_ok=True)
     year = report.report_date[:4]
     path = _year_file(year)
-    existing = [r for r in read_history([year]) if r["snapshot_id"] != report.snapshot_id]
+    existing = [r for r in read_history([year])
+                if r["snapshot_id"] != report.snapshot_id
+                and not (replace_day and r["report_date"] == report.report_date)]
     new = []
     for row in report.rows:
         new.append({

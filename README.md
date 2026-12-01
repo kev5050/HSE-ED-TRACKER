@@ -130,7 +130,7 @@ python checks/site_check.py check-output
 - A clinician checks the age list, the "Where should I go?" wording and the
   Northern Ireland note in border counties.
 - Re-check every HSE page in `data/locations.json`.
-- Then remove the "Test version" banner and the `noindex` line in `site/index.html`.
+- Then remove the `noindex` line in `site/index.html`.
 
 ## Next up
 

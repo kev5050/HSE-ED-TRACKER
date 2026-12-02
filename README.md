@@ -1,7 +1,7 @@
 # HSE ED Tracker
 
-Pulls the HSE's daily *Urgent and Emergency Care - Hospital Status* report (PDF),
-turns it into clean data, and keeps a history so each hospital can be compared
+Reads the HSE's daily *Urgent and Emergency Care* figures (8am trolley counts
+for every hospital with an ED), turns them into clean data, and keeps a history so each hospital can be compared
 to its own normal.
 
 **What the data is (and isn't):** the HSE report counts admitted patients waiting
@@ -12,26 +12,42 @@ say how long a walk-in patient waits to be seen. The site should present it as
 ## How it works
 
 ```
-HSE PDF ──► fetch.py ──► parse.py ──► validate (totals must add up) ──► store.py
-                                                                          │
-              data/history/2026.csv  ◄──────────────────────────────────┤
-              data/latest.json       ◄── what the website reads ──────────┤
-              data/hospitals.json    ◄── every hospital + has_ed flag ────┘
+HSE Power BI dashboard ──► dashboard.py ──► checks ──► store.py
+                                                         │
+              data/history/2026.csv  ◄──────────────────┤
+              data/latest.json       ◄── what the website reads
+              data/hospitals.json    ◄── every hospital + has_ed flag
 ```
 
-- **Fetching**: reads the
-  [HSE daily archive page](https://www2.hse.ie/services/urgent-and-emergency-care-report-daily-archive/),
-  which lists the last 14 days of reports, and also tries the file address directly:
-  `assets.hse.ie/media/documents/Urgent_and_Emergency_Care_-_18_November_2026.pdf`.
-  The HSE publishes **one report a day** (08:00 snapshot) and **deletes reports
-  older than ~14 days**, so this repo is the only long-term history. Don't lose it.
-- **Parsing**: reads numbers by column position, because hospitals without an
-  ED only fill some columns. Every report is checked: hospitals must sum to
-  region totals and regions to the national total, or it's rejected.
-- **Re-publishing**: the 08:00 report gets updated during the day (surge beds are
-  added at 14:00). Today's PDFs are re-checked hourly and replaced if they change.
-- **"vs usual"**: `latest.json` compares each hospital's trolley count with its
-  daily average over the previous 28 days (needs 7+ days of history).
+- **Source**: since 27 Nov 2026 the HSE no longer publishes a daily PDF. The
+  same 8am figures are on a public Power BI dashboard, linked from
+  [the HSE report page](https://www2.hse.ie/services/urgent-emergency-care-report/)
+  ("View the report on a desktop device"). Its dataset (`fact_sbar`) has one row
+  per hospital per day back to 2023, so a missed day can be fetched later.
+- **Reading it**: `dashboard.py` opens the dashboard in a headless browser
+  (Playwright), as any visitor would, then asks the dashboard's own data service
+  for the `fact_sbar` rows using the same request format the page uses. Nothing
+  is read off the screen, so there is no OCR and no rounding. ED trolleys are
+  total minus ward, as on the dashboard.
+- **Checks**: a day is stored only if it has 25+ hospitals, no hospital listed
+  twice and no negative numbers. Region and national totals are summed from the
+  hospitals. Quirks in the HSE's own figures (one hospital's count left blank,
+  more over-75s waiting 24h than people waiting 24h) are stored as published -
+  nothing is guessed - and listed in `state.json` under `dashboard.data_notes`.
+- **Every day**: each run re-reads the last 7 days (picking up HSE corrections
+  and days a run missed). Days the HSE has no figures for are listed under
+  `dashboard.missing_days` in `state.json`; the HSE's own dataset has gaps
+  (e.g. 28 Oct - 3 Nov 2026).
+- **Accuracy check (1 Dec 2026)**: for 5-26 Nov the dashboard matched the
+  figures parsed from the HSE PDFs on about 99% of values (delayed transfers and
+  24h waits on all of them). The few differences look like later HSE corrections.
+  The PDF-era history was replaced with dashboard figures from 1 Oct 2026, which
+  also fixes 16 and 21 Nov (stored from a 14:00 re-issue, not the 8am count).
+- **Not on the dashboard**: the 13 hospitals without an ED (Cappagh, NRH, etc.),
+  which the PDF listed for delayed transfers only. National delayed transfers
+  are therefore lower than in the PDF (e.g. 511 vs 594 on 26 Nov).
+- **Old PDFs**: `fetch.py` / `parse.py` still read the old PDF format for the
+  `parse` and `ingest` commands, in case the HSE brings it back.
 
 ## Running locally
 
@@ -39,43 +55,44 @@ HSE PDF ──► fetch.py ──► parse.py ──► validate (totals must ad
 git clone <your repo> && cd hse-ed-tracker
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q                      # tests should all pass
-python -m edtracker update               # fetch the latest reports
+python -m playwright install chromium    # headless browser for the dashboard
+python -m pytest -q                      # tests should all pass (no browser needed)
+python -m edtracker update               # read the last 7 days from the dashboard
 ```
 
 ## If it breaks
 
 GitHub emails you when a run fails. Usual causes:
-- **"0 PDFs found" / STALE**: the HSE moved the archive page or renamed files.
-  Open the archive page in a browser, copy a PDF link, and update `INDEX_URLS`
-  and `URL_TEMPLATES` in `edtracker/fetch.py`.
-- **"totals don't reconcile" / "parse failed"**: the PDF layout changed. The PDF
-  is saved in `data/failed/`; run `python -m edtracker parse <file>` to see what
-  the parser reads, and adjust `edtracker/parse.py`.
-
-### Status (19 Nov 2026)
-
-Live. The hourly GitHub job is fetching reports and history starts on
-5 November 2026 (the oldest report the HSE still had online).
+- **"STALE: the HSE dashboard has no figures for ..."**: after 14:00 UTC today's
+  8am figures still aren't there (or yesterday's are missing). Open the
+  [HSE report page](https://www2.hse.ie/services/urgent-emergency-care-report/)
+  and the dashboard. If the dashboard also lacks them, the HSE is late and the
+  next run catches up. If the HSE has moved to a different dashboard or format,
+  update `edtracker/dashboard.py`.
+- **"ERROR reading the HSE dashboard"**: the page or its data service changed
+  (e.g. the HSE rebuilt the dashboard, or renamed `fact_sbar` or its columns).
+  Check `SOURCE_COLUMNS` and `TABLE` in `edtracker/dashboard.py`.
+- **"PROBLEM ..."**: a day failed a check and was not stored. The message says why.
 
 ### Running it on GitHub
 
-Commit everything (including `data/`) and push. `.github/workflows/update.yml`
-runs hourly 07:15-21:15 UTC, commits any new data, and is free on a public repo.
-Trigger a first run from the repo's **Actions** tab → *Fetch HSE report* →
-*Run workflow*.
+`.github/workflows/update.yml` runs five times a day (09:17-21:17 UTC), commits
+any new data, and is free on a public repo. Trigger a run from the repo's
+**Actions** tab → *Fetch HSE report* → *Run workflow*. To refill a range of
+days, use *Backfill history*.
 
-If the HSE changes their URL or layout, the run fails and GitHub emails you.
-It also fails if no new report has arrived for 2+ days.
+The website is published by `.github/workflows/pages.yml`, which needs GitHub
+Pages turned on: **Settings → Pages → Source: GitHub Actions**, then enable the
+*Publish site* workflow in the Actions tab.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `python -m edtracker update` | Fetch yesterday + today (what the schedule runs) |
-| `python -m edtracker backfill 2026-11-01 [end]` | Fetch a date range (only last ~14 days exist) |
-| `python -m edtracker ingest file.pdf ...` | Add PDFs you downloaded by hand |
-| `python -m edtracker parse file.pdf` | Print what the parser reads (debugging) |
+| `python -m edtracker update` | Read the last 7 days from the dashboard (what the schedule runs) |
+| `python -m edtracker backfill 2026-10-01 [end]` | Read a date range from the dashboard (back to 2023) |
+| `python -m edtracker ingest file.pdf ...` | Add old-format PDFs you downloaded by hand |
+| `python -m edtracker parse file.pdf` | Print what the PDF parser reads (debugging) |
 | `python -m edtracker rebuild` | Regenerate `latest.json` / `hospitals.json` |
 
 ## Data columns
@@ -85,14 +102,13 @@ It also fails if no new report has arrived for 2+ days.
 | `ed_trolleys` | Admitted patients on trolleys in the ED waiting for a bed |
 | `ward_trolleys` | Admitted patients on trolleys on a ward waiting for a bed |
 | `total_trolleys` | ED + ward |
-| `surge_in_use` | Temporary extra beds open (reported at 14:00, blank at 08:00) |
+| `surge_in_use` | Additional capacity (surge beds) open in the morning |
 | `delayed_transfers` | Patients medically fit to leave but still in a bed (as of midnight) |
 | `waiting_over_24h` | Trolley patients waiting more than 24 hours |
 | `over75_over_24h` | Of those, patients aged 75+ |
 
-Blank = the hospital doesn't report that figure. Hospitals with `has_ed: false`
-in `hospitals.json` (Cappagh, NRH, Bantry, etc.) have no 24-hour ED and shouldn't
-appear in the ED rankings.
+Blank = the HSE left that figure blank. Every row since 1 Oct 2026 is the 8am
+count from the dashboard, which only covers hospitals with an ED.
 
 ## Website
 

@@ -1,4 +1,56 @@
 {
+  "dashboard": {
+    "data_notes": [
+      "2026-10-01: Galway University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-01: Letterkenny University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-01: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-02: Galway University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-02: Letterkenny University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-02: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-03: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-04: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-07: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-08: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-09: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-10: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-11: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-12: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-13: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-14: CHI at Temple Street has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-14: Naas General Hospital has no trolley count (left blank)",
+      "2026-10-14: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-15: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-16: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-17: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-18: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-19: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-20: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-21: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-22: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-23: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-24: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-25: Portiuncula University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-25: St Luke's General Hospital Kilkenny has more over-75s waiting 24h than people waiting 24h",
+      "2026-10-25: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-26: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-27: CHI at Temple Street has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-10-27: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-11-04: Tipperary University Hospital has no ward count (left blank; ED = total, as the HSE shows it)",
+      "2026-11-09: Naas General Hospital has no ward count (left blank; ED = total, as the HSE shows it)"
+    ],
+    "failed_days": [],
+    "last_run": "2026-12-01T19:00:05+00:00",
+    "latest_date": "2026-12-01",
+    "missing_days": [
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03"
+    ]
+  },
   "errors": [],
   "processed": {
     "file:SDUReport2026_15_11_2026_0800.pdf": {
@@ -25,6 +77,31 @@
       "fetched_at": "2026-11-22T15:14:50+00:00",
       "sha256": "8811e092fba08abd98c5bd2d42c3dc8283de8187b068403761919e6eb1fd43bc",
       "snapshot_id": "2026-11-21T14:00"
+    },
+    "https://assets.hse.ie/media/documents/Urgent_and_Emergency_Care_-_22_November_2026.pdf": {
+      "fetched_at": "2026-11-23T19:12:34+00:00",
+      "sha256": "b462d2ce89def82032e8948ea2d22b0c3aebd7618f5bf3bf1136eefc55331be5",
+      "snapshot_id": "2026-11-22T08:00"
+    },
+    "https://assets.hse.ie/media/documents/Urgent_and_Emergency_Care_-_23_November_2026.pdf": {
+      "fetched_at": "2026-11-24T18:51:24+00:00",
+      "sha256": "09409091615544d6655248c8e0090589a71a303eff05f33217b996493aace425",
+      "snapshot_id": "2026-11-23T08:00"
+    },
+    "https://assets.hse.ie/media/documents/Urgent_and_Emergency_Care_-_24_November_2026.pdf": {
+      "fetched_at": "2026-11-25T17:56:32+00:00",
+      "sha256": "1ada28d8375922b2118d26fefa6acd79f8d25452f346afde047ad8b9492b94e9",
+      "snapshot_id": "2026-11-24T08:00"
+    },
+    "https://assets.hse.ie/media/documents/Urgent_and_Emergency_Care_-_25_November_2026.pdf": {
+      "fetched_at": "2026-11-26T17:41:23+00:00",
+      "sha256": "ccbf35e29c5738d2b5ee39e42559e7cd49d49f335ba6ca4ae1f43ef7205763de",
+      "snapshot_id": "2026-11-25T08:00"
+    },
+    "https://assets.hse.ie/media/documents/Urgent_and_Emergency_Care_-_26_November_2026.pdf": {
+      "fetched_at": "2026-11-26T17:41:25+00:00",
+      "sha256": "96331baca791c78bf2d9d155ee33f746dc5d0aadb019180056079ebd7bc817fc",
+      "snapshot_id": "2026-11-26T08:00"
     },
     "https://www2.hse.ie/documents/11509/Urgent_and_Emergency_Care_-_6_November_2026.pdf": {
       "fetched_at": "2026-11-19T22:14:02+00:00",
@@ -110,6 +187,31 @@
       "fetched_at": "2026-11-22T15:14:52+00:00",
       "sha256": "8811e092fba08abd98c5bd2d42c3dc8283de8187b068403761919e6eb1fd43bc",
       "snapshot_id": "2026-11-21T14:00"
+    },
+    "https://www2.hse.ie/documents/11607/Urgent_and_Emergency_Care_-_22_November_2026.pdf": {
+      "fetched_at": "2026-11-23T19:12:36+00:00",
+      "sha256": "b462d2ce89def82032e8948ea2d22b0c3aebd7618f5bf3bf1136eefc55331be5",
+      "snapshot_id": "2026-11-22T08:00"
+    },
+    "https://www2.hse.ie/documents/11620/Urgent_and_Emergency_Care_-_23_November_2026.pdf": {
+      "fetched_at": "2026-11-24T18:51:27+00:00",
+      "sha256": "09409091615544d6655248c8e0090589a71a303eff05f33217b996493aace425",
+      "snapshot_id": "2026-11-23T08:00"
+    },
+    "https://www2.hse.ie/documents/11623/Urgent_and_Emergency_Care_-_24_November_2026.pdf": {
+      "fetched_at": "2026-11-25T17:56:34+00:00",
+      "sha256": "1ada28d8375922b2118d26fefa6acd79f8d25452f346afde047ad8b9492b94e9",
+      "snapshot_id": "2026-11-24T08:00"
+    },
+    "https://www2.hse.ie/documents/11636/Urgent_and_Emergency_Care_-_25_November_2026.pdf": {
+      "fetched_at": "2026-11-26T17:41:26+00:00",
+      "sha256": "ccbf35e29c5738d2b5ee39e42559e7cd49d49f335ba6ca4ae1f43ef7205763de",
+      "snapshot_id": "2026-11-25T08:00"
+    },
+    "https://www2.hse.ie/documents/11637/Urgent_and_Emergency_Care_-_26_November_2026.pdf": {
+      "fetched_at": "2026-11-27T17:25:29+00:00",
+      "sha256": "96331baca791c78bf2d9d155ee33f746dc5d0aadb019180056079ebd7bc817fc",
+      "snapshot_id": "2026-11-26T08:00"
     }
   }
 }

@@ -1,21 +1,22 @@
 """Command line.
 
-  python -m edtracker update                 fetch today + yesterday, all time slots
-  python -m edtracker backfill 2024-01-01    fetch every day from a date (slow, polite)
-  python -m edtracker parse file.pdf         parse one PDF and print it (for debugging)
-  python -m edtracker ingest file.pdf ...    add PDFs you downloaded by hand
+  python -m edtracker update                 read the last 7 days from the HSE dashboard
+  python -m edtracker backfill 2026-10-01    read every day from a date (end optional)
+  python -m edtracker parse file.pdf         parse one old-style PDF and print it (debugging)
+  python -m edtracker ingest file.pdf ...    add old-style PDFs you downloaded by hand
   python -m edtracker rebuild                regenerate latest.json / hospitals.json
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import fetch, store
+from . import dashboard, fetch, store
 from .parse import parse_pdf, validate
 
 RAW = store.DATA / "raw"
@@ -61,46 +62,81 @@ def _error(state, source, msg, pdf):
     return "error"
 
 
-STALE_AFTER_DAYS = 2
+UPDATE_DAYS = 7          # re-read the last week each run, to pick up HSE corrections
+CHECK_TODAY_FROM_UTC = 14  # after this hour, today's 8am figures should be on the dashboard
 
 
-def run_days(days, use_index: bool, check_stale: bool = False) -> int:
+def run_dashboard(start: date, end: date, check_stale: bool = False) -> int:
+    """Read days start..end from the HSE dashboard, validate, and store them."""
     state = store.load_state()
-    today = date.today()
-    results = []
-    urls = []
-    for d in days:
-        for u in fetch.candidate_urls(d):
-            # Today's reports can be re-published during the day (surge figures
-            # get added), so re-check them. Older ones we already have are final.
-            if d < today and u in state["processed"]:
-                continue
-            urls.append(u)
-    if use_index:
-        # Re-check the newest listed report (it can be re-published during the
-        # day); skip older listed ones we've already stored.
-        for i, u in enumerate(fetch.index_pdf_links()):
-            if u not in urls and (i == 0 or u not in state["processed"]):
-                urls.append(u)
-    for url in urls:
-        pdf = fetch.download(url)
-        if pdf is not None:
-            results.append(process_bytes(pdf, url, state))
-    save_and_rebuild(state)
-    errors = results.count("error")
-    print(f"done: {len(results)} PDFs found, {results.count('new')} new/updated, {errors} errors")
-    if check_stale and is_stale(today):
-        print(f"STALE: no new report for over {STALE_AFTER_DAYS} days - "
-              "the HSE URL or page may have changed. See README > 'If it breaks'.")
+    info = state.setdefault("dashboard", {})
+    now = datetime.now(timezone.utc)
+    try:
+        all_rows = dashboard.fetch_rows(start, end)
+        rows = _hold_back_incomplete_day(all_rows, end) if end >= now.date() else all_rows
+        reports, problems, warnings = dashboard.to_reports(rows)
+    except Exception as e:  # noqa: BLE001 - any failure must be recorded and reported
+        print(f"ERROR reading the HSE dashboard: {e!r}")
+        state["errors"] = (state.get("errors", []) + [{
+            "source": "dashboard", "error": repr(e)[:500],
+            "at": now.isoformat(timespec="seconds")}])[-50:]
+        store.save_state(state)
         return 1
-    return 1 if errors else 0
+    bad_days = {m.group(0) for p in problems if (m := DAY_RE.match(p))}
+    for p in problems:
+        print(f"  PROBLEM {p}")
+    for w in warnings:
+        print(f"  HSE data note: {w}")
+    info["data_notes"] = sorted(set(info.get("data_notes", [])) | set(warnings))[-100:]
+    stored = 0
+    for report in reports:
+        if report.report_date in bad_days:
+            continue        # never store a day that failed a check
+        store.upsert_report(report, replace_day=True)
+        stored += 1
+    got = {r.report_date for r in reports} - bad_days
+    seen = {r["Date"] for r in all_rows if r.get("Date")}   # a held-back today isn't "missing"
+    wanted = {(start + timedelta(days=i)).isoformat() for i in range((end - start).days + 1)}
+    missing = sorted(wanted - seen)          # the HSE has no rows at all for these days
+    info["missing_days"] = sorted((set(info.get("missing_days", [])) | set(missing)) - seen)
+    info["failed_days"] = sorted((set(info.get("failed_days", [])) | bad_days) - got)
+    if got:
+        info["latest_date"] = max(got | ({info["latest_date"]} if info.get("latest_date") else set()))
+    info["last_run"] = now.isoformat(timespec="seconds")
+    save_and_rebuild(state)
+    print(f"done: {len(rows)} rows, {stored} days stored, {len(problems)} problems"
+          + (f", no data for: {', '.join(missing)}" if missing else ""))
+
+    failed = bool(problems)
+    if check_stale:
+        latest = date.fromisoformat(info["latest_date"]) if info.get("latest_date") else None
+        expected = end if now.hour >= CHECK_TODAY_FROM_UTC else end - timedelta(days=1)
+        if latest is None or latest < expected:
+            print(f"STALE: the HSE dashboard has no complete figures for {expected} yet "
+                  f"(newest: {latest}). See README > 'If it breaks'.")
+            failed = True
+    return 1 if failed else 0
 
 
-def is_stale(today: date) -> bool:
-    snaps = [v["snapshot_id"] for v in store.load_state()["processed"].values()]
-    if not snaps:
-        return True
-    return (today - date.fromisoformat(max(snaps)[:10])).days > STALE_AFTER_DAYS
+DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+
+
+def _hold_back_incomplete_day(rows: list[dict], today: date) -> list[dict]:
+    """Leave out today's rows while fewer hospitals have reported than on the
+    other days read, so a half-filled day is neither stored nor treated as a
+    problem. The STALE check still flags it if it isn't complete by 14:00 UTC."""
+    day = today.isoformat()
+    counts: dict[str, set] = {}
+    for r in rows:
+        if r.get("Date") and r.get("TimeTotal_8am") is not None:
+            counts.setdefault(r["Date"], set()).add(r.get("Hospital"))
+    others = [len(v) for d, v in counts.items() if d != day]
+    full = max(others) if others else dashboard.MIN_HOSPITALS
+    have = len(counts.get(day, ()))
+    if day in {r.get("Date") for r in rows} and have < full:
+        print(f"  today ({day}) not complete yet: {have} of {full} hospitals reported; not stored")
+        return [r for r in rows if r.get("Date") != day]
+    return rows
 
 
 def save_and_rebuild(state):
@@ -123,13 +159,12 @@ def main(argv=None):
     a = p.parse_args(argv)
 
     if a.cmd == "update":
-        today = date.today()
-        return run_days([today - timedelta(days=1), today], use_index=True, check_stale=True)
+        today = datetime.now(timezone.utc).date()
+        return run_dashboard(today - timedelta(days=UPDATE_DAYS - 1), today, check_stale=True)
     if a.cmd == "backfill":
-        end = a.end or date.today()
-        days = [a.start + timedelta(days=i) for i in range((end - a.start).days + 1)]
-        print(f"backfilling {len(days)} days ({len(days) * len(fetch.SLOTS)} slots)")
-        return run_days(days, use_index=False)
+        end = a.end or datetime.now(timezone.utc).date()
+        print(f"backfilling {(end - a.start).days + 1} days from the HSE dashboard")
+        return run_dashboard(a.start, end)
     if a.cmd == "parse":
         r = parse_pdf(a.pdf)
         print(json.dumps({"snapshot_id": r.snapshot_id, "problems": validate(r),

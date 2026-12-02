@@ -1,15 +1,15 @@
 name: Backfill history
 
 # Manual only: Actions tab -> "Backfill history" -> Run workflow -> enter dates.
-# Note: the HSE only keeps ~14 days of reports online, so this is mainly for
-# catching up after an outage. The hourly job already picks up all 14 days.
+# The HSE dashboard keeps every day back to 2023, so this can fill any gap.
+# The scheduled job already re-reads the last 7 days on every run.
 on:
   workflow_dispatch:
     inputs:
       start:
         description: "Start date (YYYY-MM-DD)"
         required: true
-        default: "2026-11-01"
+        default: "2026-10-01"
       end:
         description: "End date (YYYY-MM-DD, blank = today)"
         required: false
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -36,18 +36,13 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Install headless browser (reads the HSE dashboard)
+        run: python -m playwright install --with-deps chromium
+
       - name: Backfill
         id: backfill
         run: python -m edtracker backfill ${{ inputs.start }} ${{ inputs.end }}
         continue-on-error: true
-
-      - name: Keep PDFs that failed to parse (download from this run's page)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: failed-pdfs
-          path: data/failed/
-          if-no-files-found: ignore
 
       - name: Commit data
         run: |
@@ -61,3 +56,9 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      # Fail the run (GitHub emails you) if the backfill hit a problem, after
+      # saving whatever it did get.
+      - name: Report failure
+        if: steps.backfill.outcome == 'failure'
+        run: exit 1

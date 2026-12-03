@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Test version: remove the robots line once a clinician has signed off. -->
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Emergency department waits in Northern Ireland | whichED</title>
+  <meta name="description" content="Live waiting times at emergency departments and urgent care units in Northern Ireland, as published by NI Direct. Independent.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#101828">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sos"><div class="gutter"><span>Emergency? Call</span><a href="tel:999">999</a><span>or</span><a href="tel:112">112</a></div></div>
+
+  <header class="mast">
+    <div class="gutter wrap">
+      <a class="logo" href="./" aria-label="whichED home">which<span class="tag">ED</span></a>
+      <span class="indep">Independent. Not the HSC.</span>
+    </div>
+  </header>
+
+  <main class="wrap gutter">
+    <h1 class="ask">Waits in Northern Ireland</h1>
+    <p class="ni-lede">How long people currently waiting have waited to be seen, at each emergency department and urgent care unit.</p>
+
+    <p class="ni-status" id="ni-status" role="status">Loading the latest figures…</p>
+    <noscript><p class="ni-status">This page needs JavaScript to show the figures. They are also on <a href="https://www.nidirect.gov.uk/articles/emergency-department-average-waiting-times">NI Direct</a>.</p></noscript>
+
+    <section aria-labelledby="ni-ed-h">
+      <h2 class="ni-h" id="ni-ed-h">Emergency departments</h2>
+      <p class="ni-updated" id="ni-ed-updated"></p>
+      <ul class="ni-list" id="ni-ed"></ul>
+    </section>
+
+    <section aria-labelledby="ni-uc-h">
+      <h2 class="ni-h" id="ni-uc-h">Minor injury and urgent care</h2>
+      <p class="ni-updated" id="ni-uc-updated"></p>
+      <ul class="ni-list" id="ni-uc"></ul>
+      <p class="note">Some of these units ask you to phone first. Check the opening hours before you travel.</p>
+    </section>
+
+    <footer class="foot">
+      <p>Each time is the median wait of the people waiting at that moment, from arrival to being seen by a clinician. It is not how long you will wait: the most urgent patients are seen first, and times can change quickly.</p>
+      <p>Figures are provided by the HSC Trusts and published by <a href="https://www.nidirect.gov.uk/articles/emergency-department-average-waiting-times">NI Direct</a>. We copy them about once an hour, so they can be up to an hour behind NI Direct.</p>
+      <p>whichED is free and independent. It is not run by the HSC or the HSE. <a href="./">Emergency departments in the Republic of Ireland</a>.</p>
+      <details>
+        <summary>Where our information comes from</summary>
+        <p>Waiting times and opening hours: NI Direct, with figures provided by the HSC Trusts. Font: Atkinson Hyperlegible Next.</p>
+      </details>
+    </footer>
+  </main>
+
+  <script src="ni.js"></script>
+</body>
+</html>

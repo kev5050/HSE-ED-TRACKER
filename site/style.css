@@ -203,3 +203,19 @@ h3 { margin: 1.75rem 0 .6rem; font-size: 1.125rem; }
 @media (prefers-reduced-motion: no-preference) {
   .seg button { transition: background-color .15s, color .15s; }
 }
+
+/* Northern Ireland live waits (ni.html) */
+.ni-lede { margin: 0 0 1rem; color: var(--muted); }
+.ni-status { margin: 0 0 1rem; }
+.ni-late { background: var(--late-bg); color: var(--late-ink); padding: .75rem 1rem; border-radius: var(--r-sm); font-weight: 700; }
+.ni-h { font-size: 1.25rem; margin: 1.75rem 0 .25rem; }
+.ni-updated { margin: 0 0 .75rem; color: var(--muted); font-size: var(--small); }
+.ni-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.ni-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: .85rem 1rem; }
+.ni-row + .ni-row { border-top: 1px solid var(--line); }
+.ni-who { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.ni-who small { color: var(--muted); font-size: var(--small); }
+.ni-wait { font-weight: 800; white-space: nowrap; text-align: right; }
+.ni-none { font-weight: 400; color: var(--muted); }
+.foot-link { display: inline-flex; align-items: center; min-height: 44px; }
+

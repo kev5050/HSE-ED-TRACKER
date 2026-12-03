@@ -1,0 +1,72 @@
+name: NI live waits
+
+on:
+  schedule:
+    # Hourly. NI Direct refreshes the page through the day; one request an hour
+    # is well inside its robots.txt crawl delay (10s).
+    - cron: "41 * * * *"
+  workflow_dispatch: {}
+  # On a PR that touches the NI reader, read the real page and check it parses
+  # (nothing is committed).
+  pull_request:
+    paths: ["edtracker/ni.py", "edtracker/store.py", ".github/workflows/ni.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ni-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install requests pytest
+
+      - name: Tests
+        run: python -m pytest -q tests/test_ni.py
+
+      - name: Read NI Direct
+        id: fetch
+        run: python -m edtracker ni
+        continue-on-error: true
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f data/ni/latest.json ]; then
+            s=$(jq -r '"\(.units | map(select(.section=="ed")) | length) EDs, \(.units | map(select(.section=="urgent")) | length) urgent care units, ED last updated \(.sections.ed), waits: \(.units | map(select(.section=="ed")) | map("\(.name)=\(.wait_mins // "n/a")") | join(", "))"' data/ni/latest.json)
+            echo "::notice title=NI Direct::$s"
+            echo "$s" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f data/ni/state.json ]; then
+            echo "::notice title=NI state::$(jq -c '{errors: (.errors // [] | .[-1:]), notes}' data/ni/state.json)"
+          fi
+
+      - name: Commit new data
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "hse-ed-tracker bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ni/
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "data (NI): $(jq -r .sections.ed data/ni/latest.json)"
+            git pull --rebase --autostash -q || true
+            git push
+          fi
+
+      # Fail the run (GitHub emails you) if the page couldn't be read, failed
+      # its checks, or hasn't been updated for 3 hours - after saving what we got.
+      - name: Report failure
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

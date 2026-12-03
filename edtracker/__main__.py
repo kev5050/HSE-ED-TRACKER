@@ -5,6 +5,7 @@
   python -m edtracker parse file.pdf         parse one old-style PDF and print it (debugging)
   python -m edtracker ingest file.pdf ...    add old-style PDFs you downloaded by hand
   python -m edtracker rebuild                regenerate latest.json / hospitals.json
+  python -m edtracker ni                     read Northern Ireland live ED waits (NI Direct)
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import dashboard, fetch, store
+from . import dashboard, fetch, ni, store
 from .parse import parse_pdf, validate
 
 RAW = store.DATA / "raw"
@@ -156,6 +157,7 @@ def main(argv=None):
     ing = sub.add_parser("ingest")
     ing.add_argument("pdfs", nargs="+")
     sub.add_parser("rebuild")
+    sub.add_parser("ni")
     a = p.parse_args(argv)
 
     if a.cmd == "update":
@@ -175,6 +177,8 @@ def main(argv=None):
         res = [process_bytes(Path(f).read_bytes(), f"file:{Path(f).name}", state) for f in a.pdfs]
         save_and_rebuild(state)
         return 1 if "error" in res else 0
+    if a.cmd == "ni":
+        return ni.run()
     if a.cmd == "rebuild":
         store.rebuild_outputs()
         return 0

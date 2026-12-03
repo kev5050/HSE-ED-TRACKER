@@ -61,12 +61,14 @@ jobs:
             echo "No changes"
           else
             git commit -m "data (NI): $(jq -r .sections.ed data/ni/latest.json)"
-            git pull --rebase --autostash -q || true
+            # The HSE job also commits to main; take its commits first.
+            git pull --rebase --autostash -q
             git push
           fi
 
       # Fail the run (GitHub emails you) if the page couldn't be read, failed
-      # its checks, or hasn't been updated for 3 hours - after saving what we got.
+      # its checks, or hasn't been updated for 3 hours (9 hours overnight) -
+      # after saving what we got.
       - name: Report failure
         if: steps.fetch.outcome == 'failure'
         run: exit 1

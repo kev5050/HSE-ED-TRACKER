@@ -56,7 +56,16 @@ FIELDS = ["last_updated", "section", "unit_id", "name", "unit_type", "wait_mins"
 
 MIN_EDS = 8              # 10 on the page in Dec 2026; fewer means the page changed
 MAX_WAIT_MINS = 24 * 60  # anything above a day is a misread, not a wait
-STALE_AFTER = timedelta(hours=3)   # the page is meant to refresh through the day
+# The page refreshes through the day. We don't know yet whether it does
+# overnight, so between 23:00 and 08:00 (NI time) allow longer before failing,
+# rather than emailing every hour through the night.
+STALE_AFTER = timedelta(hours=3)
+STALE_AFTER_NIGHT = timedelta(hours=9)
+
+
+def stale_after(now: datetime) -> timedelta:
+    hour = now.astimezone(LONDON).hour
+    return STALE_AFTER_NIGHT if hour >= 23 or hour < 8 else STALE_AFTER
 
 # Which trust runs each unit. NI Direct doesn't say on the page; a unit that
 # isn't listed here is still stored, with trust left blank and a note.
@@ -367,7 +376,7 @@ def save_state(state: dict) -> None:
 
 def run(html: str | None = None, now: datetime | None = None) -> int:
     """Fetch, check and store one reading. Returns an exit code: 1 if the page
-    couldn't be read, failed a check, or hasn't been updated in STALE_AFTER."""
+    couldn't be read, failed a check, or hasn't been updated in stale_after()."""
     now = now or datetime.now(timezone.utc)
     state = load_state()
     state["last_run"] = now.isoformat(timespec="seconds")
@@ -393,9 +402,9 @@ def run(html: str | None = None, now: datetime | None = None) -> int:
     for n in reading.notes:
         print(f"  note: {n}")
     newest = max(datetime.fromisoformat(ts) for ts in reading.sections.values())
-    if now - newest > STALE_AFTER:
-        print(f"STALE: NI Direct last updated {newest.isoformat()}, over "
-              f"{STALE_AFTER} ago")
+    limit = stale_after(now)
+    if now - newest > limit:
+        print(f"STALE: NI Direct last updated {newest.isoformat()}, over {limit} ago")
         return 1
     return 0
 

@@ -121,3 +121,14 @@ def test_run_stores_once_per_update(tmp_data):
 def test_stale_page_is_stored_but_fails(tmp_data):
     assert ni.run(html=HTML, now=NOW.replace(hour=15)) == 1
     assert (tmp_data / "latest.json").exists()
+
+
+def test_overnight_allows_longer(tmp_data):
+    # Figures from 9.44pm: at 2am (4h later) that's fine overnight...
+    late = HTML.replace("9.44 am", "9.44 pm")
+    assert ni.run(html=late, now=datetime(2026, 12, 4, 2, 0, tzinfo=timezone.utc)) == 0
+    # ...but by 8am (10h later) it fails.
+    assert ni.run(html=late, now=datetime(2026, 12, 4, 8, 0, tzinfo=timezone.utc)) == 1
+    # Daytime keeps the 3-hour limit.
+    assert ni.run(html=HTML, now=datetime(2026, 12, 3, 13, 0, tzinfo=timezone.utc)) == 1
+

@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var STALE_MINS = 180;   // matches STALE_AFTER in edtracker/ni.py
+  var STALE_MINS = 180;   // daytime STALE_AFTER in edtracker/ni.py; overnight we still warn readers
   var status = document.getElementById("ni-status");
 
   function el(tag, cls, text) {

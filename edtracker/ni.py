@@ -123,6 +123,10 @@ class Reading:
 
 # ---------------------------------------------------------------- parsing
 
+# Tags that start a new line inside a table cell.
+BLOCKS = {"br", "p", "div", "li", "strong", "b", "h3", "h4", "h5", "h6"}
+
+
 class _Tables(HTMLParser):
     """Collects every <table> as rows of cell text (a <br> becomes a newline),
     plus the last "Last updated" text seen before each table."""
@@ -149,7 +153,7 @@ class _Tables(HTMLParser):
             self._row = []
         elif tag in ("td", "th"):
             self._cell = []
-        elif tag == "br" and self._cell is not None:
+        elif tag in BLOCKS and self._cell is not None:
             self._cell.append("\n")
 
     def handle_endtag(self, tag):
@@ -161,6 +165,8 @@ class _Tables(HTMLParser):
         elif self._table is None:
             if tag in ("p", "div", "h2", "h3", "li"):
                 self._flush_text()
+        elif tag in BLOCKS and self._cell is not None:
+            self._cell.append("\n")        # name and type can sit in separate blocks
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
             self._row.append(_clean("".join(self._cell)))
             self._cell = None

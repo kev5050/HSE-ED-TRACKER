@@ -43,6 +43,9 @@ def test_values_names_and_types():
     assert u["mid-ulster-hospital"].phone == "0300 123 1 123"
     assert u["mid-ulster-hospital"].name == "Mid Ulster Hospital"
     assert u["mid-ulster-hospital"].unit_type == "Minor Injuries Unit"
+    assert u["lagan-valley-hospital"].name == "Lagan Valley Hospital"      # <p> blocks
+    assert u["lagan-valley-hospital"].unit_type == "Urgent Care Centre"
+    assert u["lagan-valley-hospital"].phone == "028 9260 4643"
     assert u["south-tyrone-hospital"].wait_mins is None
     assert u["south-tyrone-hospital"].status == "Not Available"
     assert u["downe-hospital"].hours == "Open Mon-Fri 8.00 am-6.00 pm Open Sat-Sun 9.00 am–5.00 pm"

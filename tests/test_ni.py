@@ -53,6 +53,16 @@ def test_values_names_and_types():
     assert u["downe-hospital"].hours == "Open Mon-Fri 8.00 am-6.00 pm Open Sat-Sun 9.00 am–5.00 pm"
 
 
+def test_name_and_type_run_together():
+    page = HTML.replace("Mater Hospital<br>Emergency Department", "Mater HospitalEmergency Department")
+    page = page.replace("<tr><td>South Tyrone Hospital (PHONE FIRST 0300 123 3 111)<br>Minor Injuries Unit</td>",
+                        "<tr><td>South Tyrone HospitalMinor Injury Unit</td>")
+    u = by_id(ni.parse_page(page))
+    assert u["mater-hospital"].unit_type == "Emergency Department"
+    assert u["south-tyrone-hospital"].unit_type == "Minor Injury Unit"
+    assert ni.parse_page(page).notes == []
+
+
 def test_summer_time_and_pm():
     t = ni.parse_last_updated("Last updated: 2.05 pm, Monday 6 July 2026.")
     assert t.isoformat() == "2026-07-06T14:05:00+01:00"

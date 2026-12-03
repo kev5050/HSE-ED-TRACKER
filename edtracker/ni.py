@@ -123,11 +123,6 @@ class Reading:
 
 # ---------------------------------------------------------------- parsing
 
-# Tags that start a new line inside a table cell.
-BLOCKS = {"br", "p", "div", "li", "strong", "b", "h3", "h4", "h5", "h6",
-          "a", "span", "em", "i", "small"}
-
-
 class _Tables(HTMLParser):
     """Collects every <table> as rows of cell text (a <br> becomes a newline),
     plus the last "Last updated" text seen before each table."""
@@ -154,7 +149,7 @@ class _Tables(HTMLParser):
             self._row = []
         elif tag in ("td", "th"):
             self._cell = []
-        elif tag in BLOCKS and self._cell is not None:
+        elif self._cell is not None:
             self._cell.append("\n")
 
     def handle_endtag(self, tag):
@@ -166,11 +161,11 @@ class _Tables(HTMLParser):
         elif self._table is None:
             if tag in ("p", "div", "h2", "h3", "li"):
                 self._flush_text()
-        elif tag in BLOCKS and self._cell is not None:
-            self._cell.append("\n")        # name and type can sit in separate blocks
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
             self._row.append(_clean("".join(self._cell)))
             self._cell = None
+        elif self._cell is not None and tag != "tr":
+            self._cell.append("\n")        # name and type can sit in separate elements
         elif tag == "tr" and self._row is not None:
             if any(self._row):
                 self._table["rows"].append(self._row)
@@ -203,6 +198,11 @@ MONTHS = {m: i for i, m in enumerate(
      "september", "october", "november", "december"], start=1)}
 WAIT_RE = re.compile(r"^(\d{1,4})\s*(?:mins?|minutes?)\.?$", re.I)
 HOURS_MINS_RE = re.compile(r"^(\d{1,2})\s*(?:hrs?|hours?)\s*(?:(\d{1,2})\s*(?:mins?|minutes?))?\.?$", re.I)
+# Where the page runs a unit's name and type together with nothing between
+# them ("Downe HospitalUrgent Care Centre", seen 3 Dec 2026), the type starts
+# at one of these.
+TYPE_START_RE = re.compile(
+    r"(?<=[a-z\u2019')])(?=(?:Emergency Department|Urgent [Cc]are|Minor Injur))")
 PHONE_RE = re.compile(r"\(?\s*phone\s+first\s*:?\s*([0-9 ]{9,})\s*\)?", re.I)
 
 
@@ -264,6 +264,8 @@ def parse_page(html: str) -> Reading:
                 phone = " ".join(m.group(1).split())
                 cell = PHONE_RE.sub("", cell)
             first = [line.strip() for line in cell.split("\n") if line.strip()]
+            if len(first) == 1 and (m := TYPE_START_RE.search(first[0])):
+                first = [first[0][:m.start()].strip(), first[0][m.start():].strip()]
             if not first:
                 raise ValueError(f"row with no unit name: {r!r}")
             name = first[0]

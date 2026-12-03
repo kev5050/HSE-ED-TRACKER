@@ -38,7 +38,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .store import DATA, slugify
+# Kept separate from store.py so this job needs no PDF or browser packages.
+DATA = Path(__file__).resolve().parent.parent / "data"
+
+
+def slugify(name: str) -> str:
+    s = name.lower().replace("&", "and").replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 URL = "https://www.nidirect.gov.uk/articles/emergency-department-average-waiting-times"
 USER_AGENT = "HSE-ED-TRACKER (+https://github.com/kev5050/HSE-ED-TRACKER)"
@@ -382,3 +388,10 @@ def run(html: str | None = None, now: datetime | None = None) -> int:
               f"{STALE_AFTER} ago")
         return 1
     return 0
+
+
+if __name__ == "__main__":
+    # `python -m edtracker.ni` needs only `requests`; `python -m edtracker ni`
+    # does the same but loads the whole tool (PDF and browser packages).
+    import sys
+    sys.exit(run())

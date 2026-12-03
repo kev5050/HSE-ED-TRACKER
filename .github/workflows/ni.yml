@@ -9,7 +9,7 @@ on:
   # On a PR that touches the NI reader, read the real page and check it parses
   # (nothing is committed).
   pull_request:
-    paths: ["edtracker/ni.py", "edtracker/store.py", ".github/workflows/ni.yml"]
+    paths: ["edtracker/ni.py", "tests/test_ni.py", ".github/workflows/ni.yml"]
 
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
 
       - name: Read NI Direct
         id: fetch
-        run: python -m edtracker ni
+        run: python -m edtracker.ni
         continue-on-error: true
 
       - name: Summary

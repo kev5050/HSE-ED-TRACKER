@@ -33,7 +33,17 @@
 
   function render(list, units) {
     list.textContent = "";
-    units.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (u) {
+    // Shortest wait first. Units with no figure go last, and the children's
+    // ED goes after the rest so a short wait there doesn't draw adults.
+    function rank(u) {
+      if (u.unit_id === "royal-childrens-hospital") return 2;
+      return u.wait_mins == null ? 3 : 1;
+    }
+    units.slice().sort(function (a, b) {
+      return rank(a) - rank(b)
+        || (a.wait_mins == null ? 0 : a.wait_mins) - (b.wait_mins == null ? 0 : b.wait_mins)
+        || a.name.localeCompare(b.name);
+    }).forEach(function (u) {
       var li = el("li", "ni-row");
       var who = el("div", "ni-who");
       who.appendChild(el("b", null, u.name));

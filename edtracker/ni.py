@@ -124,7 +124,8 @@ class Reading:
 # ---------------------------------------------------------------- parsing
 
 # Tags that start a new line inside a table cell.
-BLOCKS = {"br", "p", "div", "li", "strong", "b", "h3", "h4", "h5", "h6"}
+BLOCKS = {"br", "p", "div", "li", "strong", "b", "h3", "h4", "h5", "h6",
+          "a", "span", "em", "i", "small"}
 
 
 class _Tables(HTMLParser):
@@ -202,7 +203,7 @@ MONTHS = {m: i for i, m in enumerate(
      "september", "october", "november", "december"], start=1)}
 WAIT_RE = re.compile(r"^(\d{1,4})\s*(?:mins?|minutes?)\.?$", re.I)
 HOURS_MINS_RE = re.compile(r"^(\d{1,2})\s*(?:hrs?|hours?)\s*(?:(\d{1,2})\s*(?:mins?|minutes?))?\.?$", re.I)
-PHONE_RE = re.compile(r"\(?\s*phone\s+first\s*:?\s*([0-9 ]{9,})\)?", re.I)
+PHONE_RE = re.compile(r"\(?\s*phone\s+first\s*:?\s*([0-9 ]{9,})\s*\)?", re.I)
 
 
 def parse_last_updated(text: str) -> datetime:
@@ -275,7 +276,8 @@ def parse_page(html: str) -> Reading:
             if wait is not None and not 0 <= wait <= MAX_WAIT_MINS:
                 raise ValueError(f"wait for {name} out of range: {wait}")
             if uid not in TRUSTS:
-                notes.append(f"new unit on the page, trust unknown: {name}")
+                notes.append(f"new unit on the page, trust unknown: {name} "
+                             f"(cell read as {first!r})")
             units.append(Unit(uid, name, unit_type, section, " ".join(r[1].split()),
                               wait, wait_cell, phone, TRUSTS.get(uid), TOWNS.get(uid)))
     return Reading(sections, units, notes)

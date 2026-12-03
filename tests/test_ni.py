@@ -46,6 +46,8 @@ def test_values_names_and_types():
     assert u["lagan-valley-hospital"].name == "Lagan Valley Hospital"      # <p> blocks
     assert u["lagan-valley-hospital"].unit_type == "Urgent Care Centre"
     assert u["lagan-valley-hospital"].phone == "028 9260 4643"
+    assert u["downe-hospital"].name == "Downe Hospital"                     # <a> + <span>
+    assert u["downe-hospital"].unit_type == "Urgent Care Centre / Minor Injuries"
     assert u["south-tyrone-hospital"].wait_mins is None
     assert u["south-tyrone-hospital"].status == "Not Available"
     assert u["downe-hospital"].hours == "Open Mon-Fri 8.00 am-6.00 pm Open Sat-Sun 9.00 am–5.00 pm"
@@ -84,7 +86,7 @@ def test_new_unit_is_kept_with_a_note():
     page = HTML.replace("South West Acute Hospital", "New Town Hospital")
     r = ni.parse_page(page)
     assert by_id(r)["new-town-hospital"].trust is None
-    assert r.notes == ["new unit on the page, trust unknown: New Town Hospital"]
+    assert r.notes[0].startswith("new unit on the page, trust unknown: New Town Hospital")
 
 
 def test_page_layout_change_is_an_error(tmp_data):

@@ -19,5 +19,6 @@
 - If you change `site/` or `data/locations.json`, also run `python checks/site_check.py check-output` (all checks must pass).
 - Changes to ages in `data/locations.json` need a second person to check them: a wrong age can send a child to the wrong hospital.
 
-## Keep as is until a clinician has signed off
-- The `noindex` line in `site/index.html`.
+## Medical safety (launched without clinician sign-off, agreed by Kev and Harshil, 3 Dec 2026)
+- Keep on every page: "Not the HSE", 112 / 999, and the "Report a mistake" link.
+- Ask a clinician for feedback after launch. Fix any reported mistake in age limits or opening hours first, before other work.

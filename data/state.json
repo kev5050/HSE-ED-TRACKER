@@ -39,7 +39,7 @@
       "2026-11-09: Naas General Hospital has no ward count (left blank; ED = total, as the HSE shows it)"
     ],
     "failed_days": [],
-    "last_run": "2026-12-04T18:08:34+00:00",
+    "last_run": "2026-12-05T01:04:27+00:00",
     "latest_date": "2026-12-04",
     "missing_days": [
       "2026-10-28",

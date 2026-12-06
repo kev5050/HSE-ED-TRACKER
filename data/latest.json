@@ -4,9 +4,9 @@
   "snapshot_time": "08:00",
   "source": "HSE Urgent and Emergency Care report",
   "national": {
-    "ed_trolleys": 97,
+    "ed_trolleys": 101,
     "ward_trolleys": 33,
-    "total_trolleys": 130,
+    "total_trolleys": 134,
     "surge_in_use": 375,
     "delayed_transfers": 495,
     "waiting_over_24h": 9,
@@ -15,9 +15,9 @@
   "regions": [
     {
       "name": "HSE Dublin & Midlands",
-      "ed_trolleys": 27,
+      "ed_trolleys": 31,
       "ward_trolleys": 0,
-      "total_trolleys": 27,
+      "total_trolleys": 31,
       "surge_in_use": 82,
       "delayed_transfers": 97,
       "waiting_over_24h": 1,
@@ -204,6 +204,22 @@
       "pressure": "quieter than usual"
     },
     {
+      "id": "naas-general-hospital",
+      "name": "Naas General Hospital",
+      "region": "HSE Dublin & Midlands",
+      "has_ed": true,
+      "ed_trolleys": 6,
+      "ward_trolleys": 0,
+      "total_trolleys": 6,
+      "surge_in_use": 10,
+      "delayed_transfers": 15,
+      "waiting_over_24h": 0,
+      "over75_over_24h": 0,
+      "usual_total_trolleys": 17.8,
+      "baseline_days": 28,
+      "pressure": "quieter than usual"
+    },
+    {
       "id": "tipperary-university-hospital",
       "name": "Tipperary University Hospital",
       "region": "HSE Dublin & South East",
@@ -312,22 +328,6 @@
       "waiting_over_24h": 0,
       "over75_over_24h": 0,
       "usual_total_trolleys": 25.2,
-      "baseline_days": 28,
-      "pressure": "quieter than usual"
-    },
-    {
-      "id": "naas-general-hospital",
-      "name": "Naas General Hospital",
-      "region": "HSE Dublin & Midlands",
-      "has_ed": true,
-      "ed_trolleys": 2,
-      "ward_trolleys": 0,
-      "total_trolleys": 2,
-      "surge_in_use": 10,
-      "delayed_transfers": 15,
-      "waiting_over_24h": 0,
-      "over75_over_24h": 0,
-      "usual_total_trolleys": 17.8,
       "baseline_days": 28,
       "pressure": "quieter than usual"
     },

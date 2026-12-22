@@ -4,9 +4,9 @@
   "snapshot_time": "08:00",
   "source": "HSE Urgent and Emergency Care report",
   "national": {
-    "ed_trolleys": 135,
+    "ed_trolleys": 129,
     "ward_trolleys": 66,
-    "total_trolleys": 201,
+    "total_trolleys": 195,
     "surge_in_use": 489,
     "delayed_transfers": 441,
     "waiting_over_24h": 29,
@@ -15,9 +15,9 @@
   "regions": [
     {
       "name": "HSE Dublin & Midlands",
-      "ed_trolleys": 46,
+      "ed_trolleys": 40,
       "ward_trolleys": 5,
-      "total_trolleys": 51,
+      "total_trolleys": 45,
       "surge_in_use": 126,
       "delayed_transfers": 90,
       "waiting_over_24h": 4,
@@ -300,22 +300,6 @@
       "pressure": "usual"
     },
     {
-      "id": "mrh-portlaoise",
-      "name": "MRH Portlaoise",
-      "region": "HSE Dublin & Midlands",
-      "has_ed": true,
-      "ed_trolleys": 7,
-      "ward_trolleys": 0,
-      "total_trolleys": 7,
-      "surge_in_use": 11,
-      "delayed_transfers": 11,
-      "waiting_over_24h": 0,
-      "over75_over_24h": 0,
-      "usual_total_trolleys": 5.9,
-      "baseline_days": 28,
-      "pressure": "busier than usual"
-    },
-    {
       "id": "tipperary-university-hospital",
       "name": "Tipperary University Hospital",
       "region": "HSE Dublin & South East",
@@ -408,6 +392,22 @@
       "waiting_over_24h": 0,
       "over75_over_24h": 0,
       "usual_total_trolleys": 5.4,
+      "baseline_days": 28,
+      "pressure": "quieter than usual"
+    },
+    {
+      "id": "mrh-portlaoise",
+      "name": "MRH Portlaoise",
+      "region": "HSE Dublin & Midlands",
+      "has_ed": true,
+      "ed_trolleys": 1,
+      "ward_trolleys": 0,
+      "total_trolleys": 1,
+      "surge_in_use": 11,
+      "delayed_transfers": 11,
+      "waiting_over_24h": 0,
+      "over75_over_24h": 0,
+      "usual_total_trolleys": 5.9,
       "baseline_days": 28,
       "pressure": "quieter than usual"
     },

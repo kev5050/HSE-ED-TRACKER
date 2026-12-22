@@ -2699,13 +2699,13 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2026-12-21T08:00,2026-12-21,08:00,hospital,HSE West & North West,mayo-university-hospital,Mayo University Hospital,8,15,23,21,11,15,0
 2026-12-21T08:00,2026-12-21,08:00,hospital,HSE West & North West,portiuncula-university-hospital,Portiuncula University Hospital,3,0,3,2,4,0,0
 2026-12-21T08:00,2026-12-21,08:00,hospital,HSE West & North West,sligo-university-hospital,Sligo University Hospital,6,7,13,19,30,3,1
-2026-12-22T08:00,2026-12-22,08:00,national_total,,,National Total,135,66,201,489,441,29,2
+2026-12-22T08:00,2026-12-22,08:00,national_total,,,National Total,129,66,195,489,441,29,2
 2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,chi-at-crumlin,CHI at Crumlin,0,0,0,0,0,0,0
 2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,chi-at-tallaght,CHI at Tallaght,2,2,4,1,3,0,0
 2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,chi-at-temple-street,CHI at Temple Street,1,0,1,4,1,0,0
-2026-12-22T08:00,2026-12-22,08:00,region_total,HSE Dublin & Midlands,,HSE Dublin & Midlands,46,5,51,126,90,4,1
+2026-12-22T08:00,2026-12-22,08:00,region_total,HSE Dublin & Midlands,,HSE Dublin & Midlands,40,5,45,126,90,4,1
 2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,mrh-mullingar,MRH Mullingar,6,1,7,6,5,0,0
-2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,mrh-portlaoise,MRH Portlaoise,7,0,7,11,11,0,0
+2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,mrh-portlaoise,MRH Portlaoise,1,0,1,11,11,0,0
 2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,mrh-tullamore,MRH Tullamore,0,0,0,32,13,0,0
 2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,naas-general-hospital,Naas General Hospital,9,2,11,24,16,4,1
 2026-12-22T08:00,2026-12-22,08:00,hospital,HSE Dublin & Midlands,st-jamess-hospital,St. James's Hospital,12,0,12,30,30,0,0

@@ -10,7 +10,7 @@
     "surge_in_use": 410,
     "delayed_transfers": 384,
     "waiting_over_24h": 14,
-    "over75_over_24h": 4
+    "over75_over_24h": 3
   },
   "regions": [
     {
@@ -51,7 +51,7 @@
       "surge_in_use": 24,
       "delayed_transfers": 13,
       "waiting_over_24h": 0,
-      "over75_over_24h": 1
+      "over75_over_24h": 0
     },
     {
       "name": "HSE South West",
@@ -118,7 +118,7 @@
       "surge_in_use": 24,
       "delayed_transfers": 13,
       "waiting_over_24h": 0,
-      "over75_over_24h": 1,
+      "over75_over_24h": 0,
       "usual_total_trolleys": 34.2,
       "baseline_days": 28,
       "pressure": "usual"

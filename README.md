@@ -156,3 +156,27 @@ python checks/site_check.py check-output
 - Private EDs, survey and cookie-free visitor counts.
 - A more reliable fetch schedule: GitHub drops many scheduled runs.
 - Same-time and same-weekday comparison once there is enough history.
+
+## Northern Ireland (live waits)
+
+NI Direct publishes live waiting times for every emergency department and urgent
+care / minor injury unit in Northern Ireland, with figures provided by the HSC
+Trusts: <https://www.nidirect.gov.uk/articles/emergency-department-average-waiting-times>.
+Each figure is the median wait of people waiting at that moment, from arrival to
+being seen by a clinician.
+
+- **Reading it**: `python -m edtracker ni` (`edtracker/ni.py`) reads the page's two
+  tables and their "Last updated" times. Plain HTTP, no browser. robots.txt allows
+  the page (crawl delay 10s); the job reads it once an hour.
+- **Checks**: 8+ emergency departments, no unit listed twice, every wait readable
+  (a wait we can't read fails the run, never a guess), "Not Available" stored as
+  blank. A unit we haven't seen before is kept, with its trust left blank and a
+  note in `data/ni/state.json`.
+- **Output**: `data/ni/latest.json` (the site's `ni.html` reads it) and
+  `data/ni/history/{year}.csv`, one row per unit each time NI Direct's
+  "Last updated" changes.
+- **Schedule**: `.github/workflows/ni.yml`, hourly at :41. It fails (email) if the
+  page can't be read, fails a check, or hasn't been updated for 3 hours. On a PR
+  that changes the reader, it reads the real page and checks it, without committing.
+- **Trusts and towns** for each unit are listed in `ni.py` (`TRUSTS`, `TOWNS`).
+

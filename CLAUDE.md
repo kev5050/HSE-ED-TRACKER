@@ -8,11 +8,12 @@
 - Also follow `REVIEW.md` when changing anything that names a hospital.
 
 ## Data accuracy (most important)
-- Figures come only from the HSE dashboard via `python -m edtracker update` / `backfill`. Never edit `data/` by hand.
+- Figures come only from the HSE dashboard via `python -m edtracker update` / `backfill`, and for Northern Ireland from NI Direct via `python -m edtracker ni`. Never edit the figure files by hand (`data/history/`, `data/latest.json`, `data/history.json`, `data/state.json`, `data/ni/`).
 - Never guess or fill in a missing number. Blanks stay blank, and HSE quirks get logged in `state.json` (`data_notes`).
 - A day that fails its checks is never stored. Don't loosen the checks just to make a run pass.
 - Keep the `latest.json` / `history.json` format, because the site depends on it.
-- Present the figures as "busier than usual", never as a waiting time.
+- Present the HSE (Republic of Ireland) figures as "busier than usual", never as a waiting time.
+- The NI figures are a waiting time, but for the department, not for any one patient: always say it's the median wait of people waiting now, to be seen by a clinician, and that triage decides who goes first.
 
 ## Before pushing
 - `python -m pytest -q` must pass.

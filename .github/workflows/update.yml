@@ -48,6 +48,9 @@ jobs:
             echo "No changes"
           else
             git commit -m "data: $(jq -r .snapshot_id data/latest.json)"
+            # The hourly NI job also commits to main; take its commits first so
+            # this push isn't rejected. They touch different files.
+            git pull --rebase --autostash
             git push
           fi
 

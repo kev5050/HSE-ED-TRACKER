@@ -7,7 +7,7 @@ on:
   # Data commits made by the hourly job don't trigger 'push' workflows,
   # so also publish whenever that job finishes.
   workflow_run:
-    workflows: ["Fetch HSE report", "Backfill history"]
+    workflows: ["Fetch HSE report", "Backfill history", "NI live waits"]
     types: [completed]
   workflow_dispatch: {}
 
@@ -35,6 +35,9 @@ jobs:
           mkdir -p _site/data
           cp -r site/* _site/
           cp data/latest.json data/history.json data/locations.json _site/data/
+          if [ -f data/ni/latest.json ]; then
+            mkdir -p _site/data/ni && cp data/ni/latest.json _site/data/ni/
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

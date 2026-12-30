@@ -738,12 +738,11 @@ def typed_html_is_not_run(new):
 
 
 @case
-def says_it_is_a_test_and_not_the_hse(new):
+def says_it_is_not_the_hse(new):
     s = new()
     text = s.text()
-    for words in ("Not the HSE", "not a waiting time", "112", "999"):
+    for words in ("Not the HSE", "not a waiting time", "112", "999", "Report a mistake"):
         need(words.lower() in text.lower(), f"missing: {words}")
-    need("noindex" in (s.page.get_attribute("meta[name=robots]", "content") or ""), "search engines allowed")
 
 
 @case

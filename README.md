@@ -141,12 +141,16 @@ pip install playwright
 python checks/site_check.py check-output
 ```
 
-## Before a public launch
+## Launch and feedback
 
-- A clinician checks the age list, the "Where should I go?" wording and the
-  Northern Ireland note in border counties.
-- Re-check every HSE page in `data/locations.json`.
-- Then remove the `noindex` line in `site/index.html`.
+The site is public without a clinician's sign-off (agreed 3 Dec 2026, so it isn't
+held up). To keep that safe:
+- Every page says it is not the HSE and gives 112 / 999.
+- The footer asks people to report mistakes (GitHub issues). Fix wrong age limits
+  or hours first.
+- Ask a clinician for feedback on the age list, the "Where should I go?" wording
+  and the Northern Ireland note in border counties.
+- Re-check every HSE page in `data/locations.json` regularly.
 
 ## Next up
 

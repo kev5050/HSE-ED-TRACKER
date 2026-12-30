@@ -57,12 +57,16 @@ def test_limerick(report):
 def test_store_and_baseline(tmp_path, monkeypatch, report):
     monkeypatch.setattr(store, "DATA", tmp_path)
     monkeypatch.setattr(store, "HISTORY", tmp_path / "history")
-    # 28 synthetic prior days where UH Limerick had 10 trolleys at 08:00.
-    for day in range(16, 31):
-        fake = Report("08:00", f"2026-10-{day:02d}",
-                      [Row("UH Limerick", "hospital", "HSE Mid West",
-                           {**by_name(report, "UH Limerick").values, "total_trolleys": 10})])
-        store.upsert_report(fake)
+    # The report is Sunday 15 Nov. Prior Sundays had 10 trolleys at 08:00 (one
+    # an outlier at 40, which the median ignores); other days had 50, which
+    # must not count towards a Sunday's "usual".
+    limerick = by_name(report, "UH Limerick").values
+    days = {"2026-10-04": 10, "2026-10-11": 10, "2026-10-18": 40, "2026-10-25": 10,
+            "2026-11-01": 10, "2026-11-08": 10, "2026-11-09": 50, "2026-11-11": 50,
+            "2026-09-27": 99}   # 7 weeks back: outside the window
+    for day, n in days.items():
+        store.upsert_report(Report("08:00", day, [Row("UH Limerick", "hospital", "HSE Mid West",
+                                                      {**limerick, "total_trolleys": n})]))
     store.upsert_report(report)
     store.upsert_report(report)  # idempotent: re-upserting replaces, not duplicates
     store.rebuild_outputs()
@@ -71,6 +75,8 @@ def test_store_and_baseline(tmp_path, monkeypatch, report):
     assert latest["snapshot_id"] == "2026-11-15T08:00"
     lim = next(h for h in latest["hospitals"] if h["id"] == "uh-limerick")
     assert lim["usual_total_trolleys"] == 10.0
+    assert lim["baseline_days"] == 6                     # 6 Sundays, not the weekdays
+    assert latest["baseline_weekday"] == "Sunday"
     assert lim["pressure"] == "much busier than usual"   # 33 vs usual 10
     rows = store.read_history()
     assert sum(r["snapshot_id"] == "2026-11-15T08:00" for r in rows) == len(report.rows)
@@ -82,3 +88,18 @@ def test_pressure_labels():
     assert store._pressure(12, 10) == "busier than usual"
     assert store._pressure(2, 10) == "quieter than usual"
     assert store._pressure(0, 0.2) == "usual"
+
+
+def test_baseline_needs_four_same_weekdays(tmp_path, monkeypatch, report):
+    monkeypatch.setattr(store, "DATA", tmp_path)
+    monkeypatch.setattr(store, "HISTORY", tmp_path / "history")
+    limerick = by_name(report, "UH Limerick").values
+    for day in ["2026-11-01", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-12"]:
+        store.upsert_report(Report("08:00", day, [Row("UH Limerick", "hospital", "HSE Mid West",
+                                                      {**limerick, "total_trolleys": 10})]))
+    store.upsert_report(report)
+    store.rebuild_outputs()
+    lim = next(h for h in json.loads((tmp_path / "latest.json").read_text())["hospitals"]
+               if h["id"] == "uh-limerick")
+    assert lim["usual_total_trolleys"] is None and lim["pressure"] is None   # only 2 Sundays
+

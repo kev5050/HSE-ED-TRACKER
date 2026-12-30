@@ -109,9 +109,9 @@ def report(day="2026-11-23", time="08:00", counts=None, zeros=()):
             continue
         today, usual = (0, 0) if hid in zeros else counts.get(hid, (10, 10))
         hospitals.append({"id": hid, "name": hid, "has_ed": True, "total_trolleys": today,
-                          "usual_total_trolleys": usual, "baseline_days": 16})
+                          "usual_total_trolleys": usual, "baseline_days": 6})
         history[hid] = [[f"2026-11-{d:02d}", 0 if hid in zeros else max(1, round(usual or 1))] for d in range(7, 23)]
-    return {"latest.json": {"report_date": day, "snapshot_time": time, "hospitals": hospitals},
+    return {"latest.json": {"report_date": day, "snapshot_time": time, "baseline_weekday": "Monday", "hospitals": hospitals},
             "history.json": {"national": [], "hospitals": history}}
 
 

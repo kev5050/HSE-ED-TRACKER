@@ -2,7 +2,7 @@
 
 data/
   history/2026.csv     one row per hospital/region/national per snapshot
-  latest.json          most recent snapshot with 'vs usual' comparison (site reads this)
+  latest.json          most recent snapshot, compared with the same weekday in recent weeks (site reads this)
   hospitals.json       registry of every hospital seen, with has_ed flag
   state.json           which PDFs we've already processed (by content hash)
 """
@@ -21,7 +21,11 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 HISTORY = DATA / "history"
 FIELDS = ["snapshot_id", "report_date", "snapshot_time", "kind", "region",
           "hospital_id", "hospital"] + COLUMNS
-BASELINE_DAYS = 28
+# "Usual" = the same weekday over the previous 6 weeks (a Wednesday against
+# recent Wednesdays): weekends are much quieter, so mixing them in made every
+# weekday look busier than usual. Needs at least 4 of those days.
+BASELINE_WEEKS = 6
+MIN_BASELINE_DAYS = 4
 
 
 def slugify(name: str) -> str:
@@ -146,15 +150,16 @@ def rebuild_outputs():
     latest = [r for r in rows if r["snapshot_id"] == latest_id]
     slot = latest[0]["snapshot_time"]
     end = date.fromisoformat(latest[0]["report_date"])
-    start = end - timedelta(days=BASELINE_DAYS)
+    start = end - timedelta(weeks=BASELINE_WEEKS)
 
-    # Baseline: one reading per day (that day's latest report) over the
-    # previous 28 days, per hospital. The HSE publishes one report a day, but
-    # occasionally re-issues it later (e.g. stamped 14:00).
+    # Baseline: one reading per day (that day's latest report) on the same
+    # weekday over the previous 6 weeks, per hospital. The HSE publishes one
+    # report a day, but occasionally re-issues it later (e.g. stamped 14:00).
     per_day: dict[tuple, dict] = {}
     for r in rows:
+        day = date.fromisoformat(r["report_date"])
         if (r["kind"] == "hospital" and r["total_trolleys"] is not None
-                and start <= date.fromisoformat(r["report_date"]) < end):
+                and start <= day < end and day.weekday() == end.weekday()):
             key = (r["hospital_id"], r["report_date"])
             if key not in per_day or r["snapshot_time"] > per_day[key]["snapshot_time"]:
                 per_day[key] = r
@@ -167,7 +172,10 @@ def rebuild_outputs():
         if r["kind"] != "hospital":
             continue
         hist = window.get(r["hospital_id"], [])
-        usual = round(statistics.mean(hist), 1) if len(hist) >= 7 else None
+        # Median, not mean: with 4-6 days, one bank holiday or bad day would
+        # drag a mean a long way.
+        usual = (round(statistics.median(hist), 1)
+                 if len(hist) >= MIN_BASELINE_DAYS else None)
         out_hosp.append({
             "id": r["hospital_id"], "name": r["hospital"], "region": r["region"],
             "has_ed": hospitals[r["hospital_id"]]["has_ed"],
@@ -181,6 +189,7 @@ def rebuild_outputs():
         "snapshot_id": latest_id,
         "report_date": latest[0]["report_date"],
         "snapshot_time": slot,
+        "baseline_weekday": end.strftime("%A"),
         "source": "HSE Urgent and Emergency Care report",
         "national": {c: nat[c] for c in COLUMNS} if nat else None,
         "regions": [{"name": r["hospital"], **{c: r[c] for c in COLUMNS}}

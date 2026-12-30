@@ -188,7 +188,8 @@
     if (!canCompare()) return `${now} We only compare today's report.`;
     if (typeof f.usual_total_trolleys !== "number") return `${now} We don't have enough days to compare yet.`;
     const usual = Math.round(f.usual_total_trolleys);
-    return `${now} Over the last ${f.baseline_days} days it was usually ${usual === 0 ? "nobody" : `about ${usual}`}.`;
+    const weekday = report.baseline_weekday || dateText(report.report_date, { weekday: "long" });
+    return `${now} On the last ${f.baseline_days} ${weekday}s it was usually ${usual === 0 ? "nobody" : `about ${usual}`}.`;
   }
 
   function results(from, careFor) {

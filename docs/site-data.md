@@ -23,8 +23,9 @@ To rebuild the data, see [tools/site-data](../tools/site-data/README.md).
   always with their age limit.
 - **Adult means 16 or older.** Children's hospitals are never shown.
 - **No age is preselected**, so nobody gets adult hospitals by accident.
-- **Comparisons** need today's 8am report. A hospital that reports 0 every day is
-  never compared. A change of fewer than 5 people reads "About usual".
+- **Comparisons** need today's 8am report, and compare it with the same weekday
+  over the previous 6 weeks (the median, needing 4+ of those days). A hospital
+  that reports 0 every day is never compared. A change of fewer than 5 people reads "About usual".
 - **Directions** use the hospital's name and Eircode, not our map point.
 - **Nothing is chosen until a tap.** Typing lists places with their county, and
   Enter (the phone's Done key) never picks one: the same names repeat around the
@@ -83,10 +84,6 @@ site never shows them. Don't adjust single towns by hand: change the rule and re
   row that is over 30 minutes slower by road.
 - Distances are straight lines. Where two hospitals are nearly level (Dublin 15:
   Crumlin 11.2 km, Temple Street 11.3 km) the nearer may not be quicker by road.
-- A few of the recent days behind "usual" are 2pm reports, and "usual" averages
-  weekdays with weekends, which run about half as high. So weekdays read "busier"
-  more often than a same-weekday comparison would. Fixing it means changing the
-  fetch job (`edtracker/store.py`), so it is a separate task.
 - CHI at Tallaght: the HSE's hours field lists only Tuesday and Wednesday, left over
   from a September closure. [CHI's own page](https://www.childrenshealthireland.ie/your-hospital-visit/our-locations/tallaght/)
   says 24 hours, 7 days a week, and the site follows CHI. Worth reporting to the HSE.

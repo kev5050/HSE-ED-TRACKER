@@ -35,3 +35,39 @@ snapshot_id,report_date,snapshot_time,kind,region,hospital_id,hospital,ed_trolle
 2027-01-01T08:00,2027-01-01,08:00,hospital,HSE West & North West,mayo-university-hospital,Mayo University Hospital,0,0,0,14,9,0,0
 2027-01-01T08:00,2027-01-01,08:00,hospital,HSE West & North West,portiuncula-university-hospital,Portiuncula University Hospital,0,0,0,0,5,0,0
 2027-01-01T08:00,2027-01-01,08:00,hospital,HSE West & North West,sligo-university-hospital,Sligo University Hospital,4,0,4,17,32,0,0
+2027-01-02T08:00,2027-01-02,08:00,national_total,,,National Total,160,32,192,396,417,17,1
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,chi-at-crumlin,CHI at Crumlin,0,0,0,0,0,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,chi-at-tallaght,CHI at Tallaght,0,0,0,0,2,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,chi-at-temple-street,CHI at Temple Street,0,0,0,0,0,0,0
+2027-01-02T08:00,2027-01-02,08:00,region_total,HSE Dublin & Midlands,,HSE Dublin & Midlands,61,4,65,81,78,2,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,mrh-mullingar,MRH Mullingar,11,4,15,26,4,1,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,mrh-portlaoise,MRH Portlaoise,8,0,8,14,8,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,mrh-tullamore,MRH Tullamore,0,0,0,3,13,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,naas-general-hospital,Naas General Hospital,14,0,14,23,15,1,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,st-jamess-hospital,St. James's Hospital,11,0,11,0,26,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & Midlands,tallaght-university-hospital,Tallaght University Hospital,17,0,17,15,10,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & North East,beaumont-hospital,Beaumont Hospital,0,0,0,2,28,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & North East,cavan-general-hospital,Cavan General Hospital,12,0,12,17,5,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & North East,connolly-hospital,Connolly Hospital,0,0,0,0,4,0,0
+2027-01-02T08:00,2027-01-02,08:00,region_total,HSE Dublin & North East,,HSE Dublin & North East,20,0,20,64,59,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & North East,mater-misericordiae-university-hospital,Mater Misericordiae University Hospital,0,0,0,0,19,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & North East,our-lady-of-lourdes-hospital,Our Lady of Lourdes Hospital,8,0,8,31,3,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & North East,our-ladys-hospital-navan,Our Lady's Hospital Navan,0,0,0,14,0,0,0
+2027-01-02T08:00,2027-01-02,08:00,region_total,HSE Dublin & South East,,HSE Dublin & South East,31,7,38,105,85,4,1
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & South East,st-lukes-general-hospital-kilkenny,St Luke's General Hospital Kilkenny,3,3,6,19,7,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & South East,st-vincents-university-hospital,St. Vincent's University Hospital,14,0,14,48,28,2,1
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & South East,tipperary-university-hospital,Tipperary University Hospital,7,0,7,21,16,2,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & South East,uh-waterford,UH Waterford,0,0,0,0,25,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Dublin & South East,wexford-general-hospital,Wexford General Hospital,7,4,11,17,9,0,0
+2027-01-02T08:00,2027-01-02,08:00,region_total,HSE Mid West,,HSE Mid West,0,11,11,12,14,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE Mid West,uh-limerick,UH Limerick,0,11,11,12,14,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE South West,cork-university-hospital,Cork University Hospital,13,0,13,34,38,0,0
+2027-01-02T08:00,2027-01-02,08:00,region_total,HSE South West,,HSE South West,25,0,25,54,62,1,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE South West,mercy-university-hospital,Mercy University Hospital,4,0,4,5,12,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE South West,uh-kerry,UH Kerry,8,0,8,15,12,1,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE West & North West,galway-university-hospital,Galway University Hospital,4,0,4,26,40,0,0
+2027-01-02T08:00,2027-01-02,08:00,region_total,HSE West & North West,,HSE West & North West,23,10,33,80,119,10,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE West & North West,letterkenny-university-hospital,Letterkenny University Hospital,10,5,15,15,33,6,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE West & North West,mayo-university-hospital,Mayo University Hospital,4,5,9,15,9,4,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE West & North West,portiuncula-university-hospital,Portiuncula University Hospital,0,0,0,0,5,0,0
+2027-01-02T08:00,2027-01-02,08:00,hospital,HSE West & North West,sligo-university-hospital,Sligo University Hospital,5,0,5,24,32,0,0
